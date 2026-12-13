@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Record queue · HTMLX</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="requests.css">
+  <script src="dist/htmlx.min.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5">
+        <path d="M12 6 3 16l9 10M28 6l9 10-9 10M24 1l-8 30"/>
+      </svg>
+      HTMLX
+      <small>v0.11.0</small>
+    </div>
+    <a class="other" href="index.html">Packing list</a>
+    <a href="dist/htmlx.min.js" download aria-label="Download JS">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+        <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/>
+      </svg>
+      <span>Download JS</span>
+    </a>
+  </header>
+  <main>
+    <h1>Record queue</h1>
+    <p>Search the JSON catalog and add a track. The server sends back the updated queue as HTML.</p>
+    <div class="studio">
+      <form class="catalog" x-get="/api/tracks" x-as="tracks" x-pick="results"
+            x-on="load input submit" x-delay="160">
+        <div class="bar">
+          <h2>Catalog</h2>
+          <code>GET /api/tracks</code>
+        </div>
+        <div class="search">
+          <input type="search" name="q" placeholder="Track or artist" aria-label="Track or artist" autocomplete="off">
+          <button type="submit">Search</button>
+        </div>
+        <div class="feedback" aria-live="polite">
+          <span x-loading hidden>Searching… <button type="button" x-cancel>Cancel</button></span>
+          <span x-error hidden>Catalog unavailable. <button type="button" x-reload>Retry</button></span>
+          <span x-empty hidden>No matches. Try "Echo".</span>
+        </div>
+        <ul aria-label="Tracks">
+          <li x-for="track in tracks" x-key="track.id">
+            <div class="sleeve" aria-hidden="true">
+              <i x-if='track.color == "blue"' class="blue"></i>
+              <i x-if='track.color == "orange"' class="orange"></i>
+              <i x-if='track.color == "mint"' class="mint"></i>
+              <i x-if='track.color == "violet"' class="violet"></i>
+            </div>
+            <div class="info"><strong x-text="track.title"></strong><span x-text="track.artist"></span></div>
+            <span class="time" x-text="track.time"></span>
+            <button type="button" x-post="/api/queue" x-body="track" x-target="#queue" title="Add to queue">
+              <span class="sr">Add <span x-text="track.title"></span> to queue</span>
+              <span aria-hidden="true">+</span>
+            </button>
+          </li>
+        </ul>
+        <div class="tools">
+          <button type="submit" name="fail" value="1">Simulate error</button>
+          <button type="button" x-reload>Refresh</button>
+        </div>
+      </form>
+
+      <section class="player" x-get="/api/queue" x-target="#queue" aria-label="Queue">
+        <div class="deck">
+          <h2>Up next</h2>
+          <code>POST /api/queue</code>
+        </div>
+        <div class="feedback" aria-live="polite">
+          <span x-loading hidden>Loading queue…</span>
+          <span x-error hidden>Queue unavailable. <button type="button" x-reload>Retry</button></span>
+        </div>
+        <div id="queue" aria-live="polite"></div>
+        <div class="tools">
+          <button type="button" x-reload>Refresh queue</button>
+          <button type="button" x-delete="/api/queue" x-target="#queue">Clear queue</button>
+        </div>
+      </section>
+      <p class="failure" role="alert">The queue update failed. Refresh the queue and try again.</p>
+    </div>
+
+    <details>
+      <summary>View the request markup</summary>
+      <div class="examples">
+        <div>
+          <h3>Read JSON</h3>
+          <pre><code>&lt;form x-get="/api/tracks"
+      x-as="tracks"
+      x-pick="results"
+      x-on="load input submit"
+      x-delay="160"&gt;
+  &lt;input name="q"&gt;
+  &lt;p x-loading&gt;Searching…&lt;/p&gt;
+  &lt;p x-error&gt;Try again.&lt;/p&gt;
+  &lt;p x-empty&gt;No matches.&lt;/p&gt;
+  &lt;div x-for="track in tracks"
+       x-key="track.id"
+       x-text="track.title"&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+        <div>
+          <h3>Send JSON and receive HTML</h3>
+          <p>Place the button inside the repeated row so it can read <code>track</code>.</p>
+          <pre><code>&lt;button type="button"
+        x-post="/api/queue"
+        x-body="track"
+        x-target="#queue"&gt;
+  Add to queue
+&lt;/button&gt;</code></pre>
+          <p>Put the target outside the loop.</p>
+          <pre><code>&lt;div id="queue"&gt;&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+    </details>
+    <p class="tip">The queue is shared by tabs on this local server and clears when the server restarts.</p>
+    <a href="components.html">Try reusable postcard components →</a>
+    <a href="/trails">Try routes and shared state →</a>
+    <a href="member.html">Try watched fields and optimistic saves →</a>
+    <noscript>Enable JavaScript to run HTMLX.</noscript>
+  </main>
+</body>
+</html>

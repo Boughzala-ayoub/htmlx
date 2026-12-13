@@ -1,0 +1,8 @@
+node_modules/
+responsive-shots/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

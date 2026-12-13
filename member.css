@@ -1,0 +1,90 @@
+:root { --paper: #fffdf4; --red: #b23738 }
+main { margin-top: 2.25rem }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem) }
+h2 { margin: 0; font-size: 1.2rem }
+main > p { margin: .65rem 0 1.55rem }
+.desk, .guide { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 58%) }
+.desk { border: 1px solid #dde4f4; border-radius: 1.5rem; box-shadow: 0 14px 38px -24px #25316955; background: white }
+.editor, .stage { padding: clamp(1.25rem, 3vw, 2.5rem); min-width: 0 }
+label, legend { display: block; font-weight: 650; font-size: .96rem }
+input { margin: 0; font: inherit; color: inherit; accent-color: var(--blue) }
+input[type=text] { width: 100%; border: 1px solid #b6c3df; border-radius: .7rem; padding: 0 .85rem; height: 44px; margin-top: .4rem }
+input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+#name { margin-bottom: 1rem }
+.handle { position: relative }
+.handle > span { position: absolute; color: #52607a; left: .85rem; top: 50%; transform: translateY(-37%) }
+#handle { padding-left: 2.05rem }
+#availability, .status { color: #495674; padding-top: .42rem; min-height: 2.1rem; font-size: .92rem; line-height: 1.35 }
+.available, .status [x-success] { color: #126349 }
+.taken, [x-error] { color: var(--red) }
+fieldset {
+  display: grid; gap: .75rem; grid-template-columns: repeat(4, minmax(0, 1fr)); min-width: 0;
+  border: 0; padding: 0; margin: .6rem 0 .45rem;
+}
+legend { padding: 0; margin-bottom: .7rem }
+fieldset label { position: relative; cursor: pointer; padding: .26rem; border-radius: .45rem; background: #edf1fa }
+fieldset img { display: block; width: 100%; height: auto; border-radius: .25rem }
+fieldset input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; border-radius: inherit }
+fieldset input:checked { box-shadow: 0 0 0 3px var(--blue) }
+fieldset input:focus-visible { outline-offset: 5px }
+fieldset input:checked::after {
+  content: "✓"; display: grid; place-items: center; position: absolute; bottom: 1px; right: 1px;
+  width: 1.25rem; height: 1.25rem; font-size: .9rem; font-weight: bold; color: white; background: var(--blue);
+  border-radius: 50%; border: 2px solid white;
+}
+.simulate, .buttons { display: flex; align-items: center; gap: .6rem }
+.simulate { min-height: 48px; font-weight: 450; cursor: pointer; color: #414e68; margin-bottom: .25rem }
+.simulate input { width: 1rem; height: 1rem }
+button { font: 650 1rem "Segoe UI", sans-serif; color: var(--blue); background: transparent; box-shadow: none; padding: 0 .65rem; min-height: 44px }
+button:active { transform: none; box-shadow: none }
+button:hover { text-decoration: underline }
+.save { flex: 1; color: white; background: var(--blue); border-radius: .75rem }
+.save:hover { background: #1d3bbe; text-decoration: none }
+.save:disabled, form[data-request=loading] .save { background: #e3e8f6; color: #52607a; cursor: default }
+.stage {
+  background: radial-gradient(#a7b8e7 1px, transparent 1.2px) center / 17px 17px, var(--studio);
+  border-radius: 0 1.5rem 1.5rem 0; display: grid; justify-items: center; align-content: center; gap: 2rem;
+}
+article {
+  container-type: inline-size; width: 100%; max-width: 30rem; display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%; gap: 1.1rem .8rem; padding: 6%;
+  border: .45rem solid transparent; border-radius: .65rem;
+  background: linear-gradient(var(--paper),var(--paper)) padding-box,
+    repeating-linear-gradient(135deg, #e5564a 0 16px, var(--paper) 16px 24px, #2650ab 24px 40px, var(--paper) 40px 48px) border-box;
+  box-shadow: 0 16px 28px -10px #22397b42, 0 2px 4px #0f255a12;
+}
+.mail { display: flex; gap: .6rem; align-items: center; font: italic bold 7cqw/1.05 Georgia, serif; color: #23488b }
+.mail svg { width: 9cqw; flex: none }
+.stamp { position: relative; grid-column: 2; grid-row: 1 / span 2; align-self: start; padding: 6%; background: white; outline: 2px dashed #c7c7b5; transform: rotate(4deg) }
+.stamp img { display: block; width: 100%; height: auto }
+.stamp::after {
+  content: ""; position: absolute; width: 60%; aspect-ratio: 1; left: -23%; bottom: -9%;
+  border: 1px solid #152c4d75; outline: 3px double #152c4d75; outline-offset: 4px; border-radius: 50%;
+  background: repeating-linear-gradient(0deg,transparent 0 11%, #152c4d88 11% 13%) center/100% 58% no-repeat;
+  transform: rotate(-17deg);
+}
+.recipient { display: grid; align-content: end; padding-top: 9cqw; max-width: 95%; overflow-wrap: anywhere; font: 500 max(.96rem,4.5cqw)/1.25 Consolas, monospace }
+.recipient strong { font: 700 7cqw/1.12 Georgia,serif; letter-spacing: -.025em; margin-bottom: .35rem }
+.serial { display: flex; align-items: center; justify-content: space-between; gap: .45rem; grid-column: 1/-1; border-top: 1px solid #bcb8a2; padding-top: 4cqw; font: bold max(.7rem,3.4cqw) Consolas, monospace; text-transform: uppercase; letter-spacing: .08em }
+.serial span:last-child { padding: .2em .4em; color: white; background: #23488b }
+.stage p { max-width: 28rem; margin: 0; color: #314671; font-size: 1rem; line-height: 1.55 }
+details { border-bottom: 1px solid #d1d9f0; padding: .7rem 0 }
+summary { font-weight: 650; color: var(--blue); cursor: pointer; line-height: 44px }
+.guide { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; padding: .9rem 0 }
+.guide p, .tip { margin: .45rem 0 1rem; font-size: 1rem }
+pre { background: var(--editor); color: #e1e9ff; font-size: .9rem; padding: 1.2rem; line-height: 1.55; border-radius: .8rem }
+.tip { margin-top: 1.2rem }
+@media (max-width: 56rem) {
+  .desk, .guide { grid-template-columns: minmax(0,1fr) }
+  .stage { border-radius: 0 0 1.5rem 1.5rem; padding: 2rem 6%; gap: 1.5rem }
+  .editor form { max-width: 30rem; margin-inline: auto }
+}
+@media (max-width: 28rem) {
+  .editor, .stage { padding: 1.2rem 1rem }
+  .stage p { font-size: .94rem }
+  fieldset { gap: .55rem }
+  article { padding: 5%; border-width: .32rem; gap: .8rem .55rem }
+  .mail { gap: .3rem }
+  .recipient strong { font-size: max(1rem,7cqw) }
+  .serial { letter-spacing: .02em }
+}

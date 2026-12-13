@@ -1,0 +1,110 @@
+.defs { position: absolute }
+.sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+main { margin-top: clamp(2rem, 4vw, 3.75rem) }
+.shop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(21rem, 1fr);
+  border-radius: 1.5rem;
+  box-shadow: 0 14px 38px -24px #25316955;
+  font-variant-numeric: tabular-nums;
+}
+.shelf {
+  padding: .5rem clamp(1rem, 2.7vw, 2.25rem);
+  background: white;
+  border: 1px solid #dde4f3;
+  border-radius: 1.5rem 0 0 1.5rem;
+  margin: 0;
+  list-style: none;
+}
+.shelf li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: clamp(7.5rem, 13vw, 10.625rem) minmax(0,1fr) auto;
+  gap: clamp(.7rem, 1.8vw, 1.5rem);
+  padding-block: 1.125rem;
+}
+.shelf li + li { border-top: 1px solid #e1e6f1 }
+.art { border-radius: 1rem; background: var(--light) }
+.art svg { display: block; width: 100% }
+.orange { --can: #ff713a; --dark: #b82c18; --light: #ffe0a0 }
+.lime { --can: #a9de46; --dark: #006550; --light: #d3f4be }
+.berry { --can: #fe5e91; --dark: #731144; --light: #ffd4e7 }
+h2 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.5rem); letter-spacing: -.035em; line-height: 1.15 }
+.name { min-width: 0; overflow-wrap: anywhere }
+.name > span { display: block; margin-top: .45rem; color: #55617d }
+.stepper { display: grid; grid-template-columns: 44px 2.5rem 44px; align-items: center }
+.stepper button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  min-height: 44px;
+  background: #e8eeff;
+  padding: 0;
+  font: 500 1.6rem/1 "Segoe UI",sans-serif;
+  color: var(--blue);
+  box-shadow: none;
+}
+.stepper button[x-increment] { color: white; background: var(--blue) }
+.stepper button:disabled { cursor: default; color: #8e9ab7; background: #f2f4f9; transform: none }
+.stepper button:focus-visible { outline-color: var(--blue); outline-offset: 2px }
+.quantity { text-align: center; font-size: 1.1rem; font-weight: 700; color: #657089 }
+.picked .quantity, .picked .name h2 { color: var(--blue) }
+.receipt {
+  display: flex;
+  flex-direction: column;
+  padding: 1.65rem clamp(1.25rem, 2.4vw, 2.25rem) 2rem;
+  border-radius: 0 1.5rem 1.5rem 0;
+  color: white;
+  background: var(--editor);
+}
+.receipt-head, .line, .offer { display: flex; align-items: center; justify-content: space-between; gap: .7rem }
+.receipt-head { min-height: 44px }
+.receipt h2 { font-size: 1.65rem }
+.receipt button { font-size: .94rem; color: #c3d2ff; padding-inline: .25rem }
+.offer {
+  color: #ffe39c;
+  margin: .95rem 0 1rem;
+  padding: 1rem;
+  background: #2b3550;
+  border-radius: .8rem;
+  font-weight: 600;
+  font-size: .93rem;
+}
+.offer.earned { background: #17443e; color: #99f4cd }
+.stamps { display: flex; gap: 5px }
+.stamps i { border: 1.5px solid currentColor; width: 13px; height: 13px; border-radius: 50% }
+.stamps .ink { background: currentColor }
+.lines { flex: 1; padding-bottom: 1.2rem }
+.lines p { font-size: 1rem; color: #c4cdec; margin: .5rem 0 }
+.line { padding: .65rem 0; overflow-wrap: anywhere }
+.line > :last-child { flex-shrink: 0 }
+.line b { font-weight: 600 }
+.bottom { border-top: 1px dashed #78819d; padding-top: 1rem }
+.saved { color: #99f4cd }
+.total { font-size: 1.3rem; font-weight: 650 }
+.total strong { font-size: clamp(2rem, 3vw, 2.5rem); letter-spacing: -.035em; line-height: 1 }
+.note { font-size: .91rem; color: #c4cdec; padding-bottom: 0 }
+details { margin: 1.5rem 0 }
+summary { color: var(--blue); cursor: pointer; font-weight: 650; padding-block: .75rem }
+details p { font-size: 1rem; max-width: 66ch; margin: .6rem 0 1rem }
+details pre { --gutter: 1.1rem; max-width: 38rem; background: #e7edff; color: var(--ink); border-radius: .9rem; padding-block: 1rem }
+@media (max-width: 62rem) {
+  .shop { grid-template-columns: minmax(0,1fr) }
+  .shelf { border-radius: 1.5rem 1.5rem 0 0 }
+  .shelf li { grid-template-columns: 8rem minmax(0,1fr) auto }
+  .receipt { border-radius: 0 0 1.5rem 1.5rem }
+  .lines { padding-bottom: .75rem }
+  .offer { justify-content: flex-start; gap: 1.5rem }
+}
+@media (max-width: 34rem) {
+  .shelf li { grid-template-columns: minmax(4rem, 32%) minmax(0,1fr); gap: .65rem 1rem }
+  .shelf, .receipt { padding-inline: 1rem }
+  .art { grid-row: span 2 }
+  .art svg { min-height: 6rem }
+  .name > span { font-size: .92rem; margin-top: .2rem }
+  .stepper { justify-self: start }
+  .offer { justify-content: space-between; padding: .85rem .65rem; gap: .4rem; font-size: .87rem }
+  .stamps { gap: 3px }
+  .stamps i { width: 11px; height: 11px }
+  .note { font-size: .85rem }
+}

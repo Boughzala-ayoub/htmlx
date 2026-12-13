@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Packing list · HTMLX</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="packing.css">
+  <script src="dist/htmlx.min.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5">
+        <path d="M12 6 3 16l9 10M28 6l9 10-9 10M24 1l-8 30"/>
+      </svg>
+      HTMLX
+      <small>v0.11.0</small>
+    </div>
+    <a class="other" href="counter.html">Counter</a>
+    <a href="dist/htmlx.min.js" download aria-label="Download JS">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+        <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/>
+      </svg>
+      <span>Download JS</span>
+    </a>
+  </header>
+  <main>
+    <h1>Packing list</h1>
+    <p>Add an item, check it off or remove it. Switch examples to see the HTML behind each action.</p>
+    <section class="example" aria-label="Packing list example" x-state="items"
+      x-value='[{"name":"Passport","packed":true},{"name":"Phone charger","packed":false},{"name":"Sunglasses","packed":false}]'>
+      <div class="preview">
+        <div class="paper">
+          <div class="heading">
+            <svg class="bag" aria-hidden="true" viewBox="0 0 64 64" stroke="#18254d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M25 13V8q0-5 7-5t7 5v5" fill="none"/>
+              <rect x="4" y="31" width="56" height="24" rx="5" fill="#4064e6"/>
+              <path d="M10 52V29Q10 10 29 10h6q19 0 19 19v23q0 8-8 8H18q-8 0-8-8Z" fill="#ffcd48"/>
+              <path d="M16 29q0-13 14-13h4q14 0 14 13" stroke="#fff1b9" fill="none"/>
+              <rect x="17" y="34" width="30" height="20" rx="5" fill="#ffad42"/>
+              <path d="M18 40h28m-6 0v5"/>
+              <path d="m32 19 6 5-6 5-6-5Z" fill="#fff"/>
+            </svg>
+            <h2>Weekend trip</h2>
+            <button type="button" x-reset="items">Reset</button>
+          </div>
+          <form x-state="draft" x-value='{"name":"","packed":false}'
+                x-on="submit" x-when="draft.name" x-append="items" x-from="draft" x-reset-after="draft">
+            <input aria-label="New item" x-model="draft.name" placeholder="Add an item" autocomplete="off"
+                   required maxlength="80" pattern=".*\S.*" title="Enter an item name">
+            <button>Add</button>
+          </form>
+          <ul aria-label="Items">
+            <li x-for="item in items">
+              <label>
+                <input type="checkbox" x-model="item.packed">
+                <span x-text="item.name"></span>
+              </label>
+              <button type="button" x-remove="item" aria-label="Remove item" title="Remove item">×</button>
+            </li>
+          </ul>
+          <p x-if="!items.length" class="empty">Your list is empty.</p>
+          <div class="total" x-show="items.length">Items: <b x-text="items.length"></b></div>
+        </div>
+      </div>
+
+      <div class="source" x-state="sample" x-value="rows">
+        <div class="choices" role="group" aria-label="HTML examples">
+          <label><input type="radio" name="sample" value="rows" x-model="sample">List</label>
+          <label><input type="radio" name="sample" value="form" x-model="sample">Form</label>
+          <label><input type="radio" name="sample" value="empty" x-model="sample">Empty state</label>
+        </div>
+        <pre x-show='sample == "rows"' data-example="rows"><code>&lt;<b>ul</b>&gt;
+  &lt;<b>li</b> <i>x-for</i>=<em>"item in items"</em>&gt;
+    &lt;<b>label</b>&gt;
+      &lt;<b>input</b> <i>type</i>=<em>"checkbox"</em>
+             <i>x-model</i>=<em>"item.packed"</em>&gt;
+      &lt;<b>span</b> <i>x-text</i>=<em>"item.name"</em>&gt;&lt;<b>/span</b>&gt;
+    &lt;<b>/label</b>&gt;
+    &lt;<b>button</b> <i>x-remove</i>=<em>"item"</em>&gt;×&lt;<b>/button</b>&gt;
+  &lt;<b>/li</b>&gt;
+&lt;<b>/ul</b>&gt;</code></pre>
+        <pre x-show='sample == "form"' data-example="form"><code>&lt;<b>form</b> <i>x-state</i>=<em>"draft"</em>
+  <i>x-value</i>=<em>'{"name":"", "packed":false}'</em>
+  <i>x-on</i>=<em>"submit"</em> <i>x-when</i>=<em>"draft.name"</em>
+  <i>x-append</i>=<em>"items"</em> <i>x-from</i>=<em>"draft"</em>
+  <i>x-reset-after</i>=<em>"draft"</em>&gt;
+  &lt;<b>input</b> <i>x-model</i>=<em>"draft.name"</em> required&gt;
+  &lt;<b>button</b>&gt;Add&lt;<b>/button</b>&gt;
+&lt;<b>/form</b>&gt;</code></pre>
+        <pre x-show='sample == "empty"' data-example="empty"><code>&lt;<b>p</b> <i>x-if</i>=<em>"!items.length"</em>&gt;
+  Your list is empty.
+&lt;<b>/p</b>&gt;
+
+&lt;<b>span</b> <i>x-show</i>=<em>"items.length"</em>&gt;
+  Items: &lt;<b>b</b> <i>x-text</i>=<em>"items.length"</em>&gt;&lt;<b>/b</b>&gt;
+&lt;<b>/span</b>&gt;
+
+&lt;<b>button</b> <i>x-reset</i>=<em>"items"</em>&gt;Reset&lt;<b>/button</b>&gt;</code></pre>
+        <div class="live" aria-live="polite">Live state <code>items.length = <strong x-text="items.length"></strong></code></div>
+      </div>
+    </section>
+    <p class="tip">Wrap the examples in a section with <code>x-state="items" x-value="[]"</code> to start with an empty list.</p>
+    <a href="requests.html">Try HTTP on the local server →</a>
+    <a href="components.html">Try reusable postcard components →</a>
+    <a href="/trails">Try routes and shared state →</a>
+    <a href="cart.html">Try the soda shop cart →</a>
+    <noscript>Enable JavaScript to run the HTMLX library.</noscript>
+  </main>
+</body>
+</html>

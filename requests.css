@@ -1,0 +1,106 @@
+main { margin-top: clamp(2rem, 4vw, 3.5rem) }
+h2, h3 { margin: 0; letter-spacing: -.035em }
+h2 { font-size: 1.6rem }
+.studio, .examples { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr) }
+.studio { box-shadow: 0 16px 38px -24px #25316955; border-radius: 1.5rem; background: white }
+.catalog, .player { display: flex; flex-direction: column; padding: clamp(1.25rem, 3vw, 2rem) }
+.catalog { border: 1px solid #dde3f0; border-radius: 1.5rem 0 0 1.5rem; border-right: 0 }
+.player { color: #fff; background: var(--editor); border-radius: 0 1.5rem 1.5rem 0 }
+.bar, .search, li, .tools { display: flex; align-items: center; gap: .85rem }
+.bar, .tools { justify-content: space-between }
+.bar code, .deck code { font-size: .95rem }
+.bar code { color: #506183 }
+.deck {
+  position: relative;
+  isolation: isolate;
+  background: #304fd4;
+  border-radius: 1rem;
+  overflow: clip;
+  padding: 1.45rem;
+  margin-bottom: .65rem;
+}
+.deck::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(52%, 14rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  top: 50%;
+  right: -5%;
+  transform: translateY(-50%);
+  background:
+    radial-gradient(circle, #17213e 0 2%, white 2.1% 2.7%, #ffcc51 3% 20%, transparent 20.5%),
+    conic-gradient(from 20deg, transparent, #ffffff30 13%, transparent 25% 50%, #ffffff30 65%, transparent 72%),
+    repeating-radial-gradient(circle, #0f1934 0 3px, #263354 3.5px 4px);
+}
+.deck h2 { font-size: 2rem; margin-bottom: .35rem }
+.deck code { color: #edf1ff }
+.search { margin-top: 1.2rem; gap: .6rem; margin-bottom: .6rem }
+.search input { width: 100%; min-width: 0; border-radius: .7rem; border: 1px solid #b6c3df; height: 46px; padding-inline: .9rem; color: var(--ink); font: inherit }
+button { padding: 0; min-width: 44px; min-height: 44px; background: transparent; box-shadow: none; font: 600 1rem "Segoe UI", sans-serif; color: var(--blue) }
+button:active { transform: translateY(1px) }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+.player button:focus-visible { outline-color: white }
+.search button { color: white; background: var(--blue); border-radius: .7rem; padding-inline: 1.1rem; height: 46px; flex: none }
+.search button:hover { background: #1b35a8 }
+.feedback { color: #495674; font-size: .95rem }
+.feedback button { text-decoration: underline; text-underline-offset: 3px; margin-left: .3rem; font-size: .95rem }
+.feedback [x-error] { color: #a32a32 }
+.feedback [x-empty] { display: block; margin-block: 1.5rem }
+.player .feedback, .player .feedback [x-error] { color: #f7f9ff }
+ul, ol { list-style: none; margin: 0; padding: 0 }
+ol { counter-reset: position }
+li { min-width: 0; padding: .7rem 0; border-bottom: 1px solid #e4e9f4 }
+li:last-child { border: none }
+ol li { counter-increment: position; border-color: #303c58 }
+ol li::before { content: counter(position, decimal-leading-zero); color: #b8c5e9; font: 1rem Consolas, monospace }
+.info { display: grid; min-width: 0; gap: .1rem; margin-right: auto; overflow-wrap: anywhere }
+.info span, .time { color: #536282; font-size: .925rem }
+.time { font-variant-numeric: tabular-nums }
+.sleeve { flex: none; width: 3rem; height: 3rem; border-radius: .5rem; overflow: clip }
+.sleeve i { display: block; height: 100% }
+.blue { background: radial-gradient(circle at 68% 28%, #f3eeac 0 12%,transparent 13%), linear-gradient(155deg,#3157bc 52%, #abc4ff 53% 62%,#162560 63%) }
+.orange { background: repeating-radial-gradient(ellipse at 20% 110%,#ffcd51 0 5px,#ef724b 6px 11px,#a33433 12px 17px) }
+.mint { background: repeating-linear-gradient(50deg,#247577 0 6px,#79d7bd 7px 14px,#f2f6cb 15px 21px) }
+.violet { background: radial-gradient(ellipse at 50% 80%,#ffafaa 0 15%,#a466b1 16% 29%,#542c79 30% 46%,#212456 47%) }
+li button { background: #edf1ff; font-size: 1.4rem; border-radius: 50%; border: none }
+li button:hover { background: #dce6ff }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.player button, .player .info span, .player .time, .empty { color: #c4d0ee }
+.player li button { background: #2a3653 }
+.player li button:hover { color: white; background: #414d6a }
+.empty { text-align: center; font-size: 1rem; max-width: 17rem; margin: 3.5rem auto; text-wrap: balance }
+.tools { margin-top: auto; padding-top: 1rem; border-top: 1px solid #dce1ef }
+.player .tools { border-color: #343d57 }
+.tools button { font-size: .92rem }
+.tools button:hover { text-decoration: underline; text-underline-offset: 3px }
+.studio button[aria-busy="true"] { cursor: progress; opacity: .65 }
+.failure { display: none; grid-column: 1 / -1; padding: .5rem 1rem; color: #a32a32 }
+.studio:has(button[data-request="error"]) .failure { display: block }
+details { margin-top: 1.5rem }
+summary { cursor: pointer; min-height: 44px; font-weight: 600; color: var(--blue); line-height: 2.5 }
+.examples { gap: 2rem; padding: 1.5rem; background: #e9eefc; border-radius: 1rem }
+.examples p { font-size: 1rem; margin: .85rem 0 }
+.examples pre { display: block; margin-top: .8rem; padding: 1rem; border-radius: .75rem; color: #d6e4ff; background: var(--editor); font-size: .94rem; line-height: 1.55 }
+.tip { margin-top: .6rem }
+
+@media (max-width: 54rem) {
+  .studio, .examples { grid-template-columns: minmax(0, 1fr) }
+  .catalog { border-radius: 1.5rem 1.5rem 0 0; border-right: 1px solid #dde3f0; border-bottom: 0 }
+  .player { border-radius: 0 0 1.5rem 1.5rem }
+  .empty { margin: 2rem auto }
+}
+@media (max-width: 28rem) {
+  .catalog, .player, .examples { padding: 1rem }
+  li { gap: .6rem }
+  li .time { display: none }
+  .bar code, .deck code { font-size: .82rem }
+  .deck { padding: 1rem }
+  .deck h2 { font-size: 1.55rem }
+  .deck::after { width: 50%; right: -9% }
+  .search button { padding-inline: .75rem }
+  .sleeve { width: 2.4rem; height: 2.4rem }
+  .examples pre { font-size: .86rem; padding: .75rem }
+  .tools button { font-size: .875rem }
+}

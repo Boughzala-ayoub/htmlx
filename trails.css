@@ -1,0 +1,100 @@
+main { margin-top: 0 }
+main > section:focus { outline: none }
+.heading, nav, .stats, .tools, li, .inspector { display: flex; align-items: center }
+.heading { margin-top: clamp(2rem, 4vw, 3.5rem); justify-content: space-between; gap: 1rem }
+nav { gap: .25rem; background: #e3eaff; border-radius: .9rem; padding: .3rem }
+nav a { padding: 0 1rem; border-radius: .65rem; color: #394970; justify-content: center }
+nav a[aria-current] { background: white; color: var(--blue); box-shadow: 0 2px 4px #12337816 }
+.count { border-radius: 2rem; background: var(--blue); color: white; font-size: .85rem; padding: .18rem .5rem }
+h2 { margin: .25rem 0 .6rem; font-size: clamp(1.65rem, 2.6vw, 2.1rem); letter-spacing: -.04em; line-height: 1.18 }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.4rem }
+.trail, .detail, .notice, .sheet {
+  background: white; border-radius: 1.4rem; box-shadow: 0 14px 34px -24px #142a5790;
+  border: 1px solid #dce2f0; color: var(--ink)
+}
+.trail { display: block; padding: .6rem; font-weight: 400 }
+.trail:hover, .trail:focus-visible { border-color: #718ff3; text-decoration: none }
+.art svg { display: block; width: 100%; border-radius: .9rem }
+.caption { position: relative; padding: 1rem .9rem .95rem; min-width: 0 }
+.terrain { text-transform: uppercase; font-size: .78rem; font-weight: 700; letter-spacing: .095em; color: #4c6080 }
+.stats { color: #4b5b7b; font-size: .96rem; gap: .6rem; font-weight: 450 }
+.stats span + span::before { content: "·"; display: inline-block; margin-right: .6rem; color: #667599 }
+.go { position: absolute; right: .9rem; top: 1.15rem; border-radius: 50%; background: #edf1ff; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; font-size: 1.3rem; color: var(--blue) }
+.trail:hover .go { background: var(--blue); color: white }
+.details > a { width: fit-content; margin: .75rem 0 }
+.detail { display: grid; align-items: center; grid-template-columns: 1.15fr 1fr; gap: 1.3rem; padding: .9rem }
+.detail .caption { padding: .9rem 1.4rem .9rem .5rem }
+.detail .caption p { font-size: 1.05rem; margin: 1.1rem 0 1.5rem }
+button, .primary { min-height: 44px; box-shadow: none; padding: 0 .9rem; font: 650 .94rem "Segoe UI", sans-serif; border-radius: .7rem; background: #eaf0ff; color: var(--blue) }
+button:active { transform: translateY(1px) }
+button:focus-visible { outline-color: var(--blue) }
+.primary { background: var(--blue); color: white; width: fit-content; padding-inline: 1.2rem; justify-content: center; min-height: 48px }
+.primary:focus-visible { outline-color: var(--blue) }
+.primary:hover { background: #1839b7 }
+.inspector { margin-top: 1.7rem; background: var(--editor); padding: 1.55rem 1.7rem; border-radius: 1.2rem; gap: 1.4rem; color: #f5f7ff }
+.inspector > div { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.inspector > div:first-child { flex: 1.15 }
+.inspector > div:last-child { flex: .45 }
+.inspector div > span:first-child { display: block; color: #bbc8e9; font-size: .9rem; margin-bottom: .38rem }
+.inspector code { color: #87e7c2; font-size: 1.05rem }
+.inspector strong { font-size: 1.08rem }
+.sheet, .notice { padding: 1.75rem 2rem }
+.notice { margin-top: 1.4rem }
+.sheet label { display: flex; align-items: center; gap: 1rem; font-weight: 650 }
+input { min-height: 46px; min-width: 0; width: min(100%, 24rem); padding: .6rem .9rem; border: 1px solid #b6c3df; border-radius: .7rem; font: 1rem "Segoe UI", sans-serif; color: var(--ink) }
+.empty { text-align: center; padding: 2rem 0 1rem }
+.empty h2 { font-size: 1.5rem }
+.empty a { justify-content: center }
+ol { margin: 1rem 0 0; padding: 0; counter-reset: day }
+li { gap: 1.5rem; counter-increment: day; padding: 1rem 0; border-top: 1px solid #dfe5ef }
+li::before { content: "Day " counter(day); color: #4b5b7b; font-size: .94rem; font-weight: 600 }
+li a { gap: 1rem; flex: 1; color: var(--ink); min-width: 0 }
+li strong { display: block; font-size: 1.15rem; letter-spacing: -.025em; margin-bottom: .25rem }
+li .art { flex: 0 0 6.5rem }
+li .art svg { border-radius: .6rem }
+.tools { justify-content: space-between; padding-top: .8rem; border-top: 1px solid #dfe5ef }
+.tools [x-reset] { justify-self: auto; color: #4b5b7b }
+.tools [x-reset]:hover { background: #eef2fb }
+details { margin-top: 1.4rem }
+summary { cursor: pointer; color: var(--blue); font-weight: 650; min-height: 44px; line-height: 2.5 }
+details p { font-size: 1rem; margin: .75rem 0 1rem; max-width: 48rem }
+pre { display: block; padding: 1.25rem; background: #e8edfd; color: #203765; font-size: .96rem; border-radius: .9rem; line-height: 1.65 }
+@media (max-width: 60rem) {
+  .grid { grid-template-columns: minmax(0,1fr); gap: 1rem }
+  .trail { display: grid; align-items: center; grid-template-columns: minmax(0,.72fr) minmax(0,1fr); gap: 1rem }
+  .detail { grid-template-columns: minmax(0,1fr); gap: .75rem }
+  .detail .caption { padding: .8rem }
+  .inspector { padding: 1.3rem; gap: 1rem }
+  .inspector > div:last-child { flex: .65 }
+}
+@media (max-width: 42rem) {
+  .heading { display: grid; grid-template-columns: minmax(0,1fr); gap: 1.25rem }
+  nav > * { flex: 1 }
+  .trail { display: block }
+  .grid { gap: 1.25rem }
+  .inspector { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: .95rem }
+  .inspector > div:first-child { grid-column: 1/-1; padding-bottom: .9rem; border-bottom: 1px solid #38405d }
+  .sheet, .notice { padding: 1.15rem }
+  .sheet label { display: grid; gap: .5rem }
+  .sheet input { width: 100% }
+  li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .65rem }
+  li a { grid-column: 1/-1; grid-row: 1; gap: .75rem }
+  li .art { flex-basis: 4rem }
+  li::before { grid-column: 1; grid-row: 2 }
+  li .stats { font-size: .84rem; flex-wrap: wrap; gap: .25rem }
+  li .stats span + span::before { margin-right: .25rem }
+  .detail { padding: .65rem }
+  .detail .caption { padding: .55rem .65rem .75rem }
+  .detail .caption p { font-size: 1rem }
+  .primary { width: 100% }
+}
+@media (max-width: 28rem) {
+  nav a { padding: 0 .6rem }
+  .caption { padding: .95rem .65rem .8rem }
+  .stats { font-size: .9rem; gap: .45rem }
+  .stats span + span::before { margin-right: .45rem }
+  pre { padding: .85rem; font-size: .84rem }
+  .inspector { padding: 1rem }
+  .inspector div > span:first-child { font-size: .86rem }
+  .tools [x-reset] { padding: 0 .5rem }
+}

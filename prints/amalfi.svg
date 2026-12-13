@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300">
+  <title>Amalfi, Italy</title>
+  <path fill="#8cddf1" d="M0 0h240v300H0z"/>
+  <circle fill="#fff4c6" cx="154" cy="109" r="43"/>
+  <path fill="#2c93a7" d="m0 99 36-25 67 68 35-23 75 45H0z"/>
+  <path fill="#116d6f" d="M0 100q50-40 81 37l61 32-142 52z"/>
+  <path fill="#1588da" d="M0 163h240v137H0z"/>
+  <path fill="#56cac6" d="M0 208q120-55 177-30l-59 3q94 23-51 55l82-3 91 67H0z"/>
+  <path d="M0 126h37v18h29v38h37v24L0 237z" fill="#f9bf6f"/>
+  <path fill="#fc7852" d="M31 174h34v47H31zm47-26h24v42H78zm32 24h21v34h-21z"/>
+  <path fill="#fff5d8" d="M0 178h24v51H0zm38-57h20v48H38zm23 45h18v40H61zm25 18h19v26H86zm11-46h14v37H97zm70 65 23-38v38zm26 0v-27l14 27zm-31 3h49l-8 7h-31z"/>
+  <path d="M0 175h24m13-57h22m1 45h20m4 18h22m-11-46h18" stroke="#c64e3e" stroke-width="5"/>
+  <path fill="#174f55" d="M0 300v-41q21-41 67-23-3 21-50 34l83-8 68 38zm240-237q-77-10-87 18 38 9 61 0-24 28-21 49 24-2 47-36z"/>
+  <g fill="#ffce19"><ellipse cx="181" cy="92" rx="14" ry="21" transform="rotate(31 181 92)"/><ellipse cx="219" cy="118" rx="13" ry="20"/><ellipse cx="48" cy="279" rx="22" ry="15"/></g>
+  <text x="120" y="39" text-anchor="middle" fill="#142041" font-family="Segoe UI, system-ui, sans-serif"
+        font-weight="900" font-size="22" letter-spacing="1.7">ITALY</text>
+</svg>

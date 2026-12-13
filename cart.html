@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soda shop · HTMLX</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="cart.css">
+  <script src="dist/htmlx.min.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5">
+        <path d="M12 6 3 16l9 10M28 6l9 10M24 1l-8 30"/>
+      </svg>
+      HTMLX
+      <small>v0.11.0</small>
+    </div>
+    <a class="other" href="index.html">Packing list</a>
+    <a href="dist/htmlx.min.js" download aria-label="Download JS">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+        <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/>
+      </svg>
+      <span>Download JS</span>
+    </a>
+  </header>
+  <svg width="0" height="0" aria-hidden="true" class="defs">
+    <defs>
+      <linearGradient id="shine">
+        <stop stop-color="#261548" stop-opacity=".25"/>
+        <stop offset=".2" stop-color="#fff" stop-opacity=".25"/>
+        <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".9" stop-color="#311332" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#fff" stop-opacity=".18"/>
+      </linearGradient>
+      <linearGradient id="metal">
+        <stop stop-color="#666b89"/><stop offset=".2" stop-color="#fff"/>
+        <stop offset=".7" stop-color="#a7a9bb"/><stop offset=".86" stop-color="#5d6285"/>
+        <stop offset="1" stop-color="#ecf0fd"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <template x-component="can">
+    <svg viewBox="0 0 170 144" aria-hidden="true">
+      <g stroke="white" stroke-width="2.5" fill="none">
+        <circle cx="28" cy="42" r="6"/><circle cx="143" cy="101" r="9"/><circle cx="127" cy="117" r="3"/>
+        <path d="M125 32h17m-8.5-8.5v17M36 89h14m-7-7v14" stroke-linecap="round"/>
+      </g>
+      <ellipse cx="89" cy="130" rx="44" ry="5" opacity=".14" fill="var(--dark)"/>
+      <g transform="rotate(-13 85 72)">
+        <path d="M59 16h52l5 12v91l-6 8H60l-6-8V28z" fill="var(--can)"/>
+        <path d="M54 44q23-24 62-12v29q-32 22-62 17z" fill="var(--dark)"/>
+        <path d="M54 88q30-28 62-9v22q-29 23-62 5z" fill="var(--light)"/>
+        <text x="84" y="62" text-anchor="middle" fill="#fffbea" font-family="Georgia,serif" font-style="italic" font-weight="bold" font-size="32" letter-spacing="-2">Pop!</text>
+        <g x-show='flavor != "berry"' transform="rotate(-20 85 94)">
+          <circle cx="85" cy="94" r="17" fill="var(--dark)"/>
+          <circle cx="85" cy="94" r="14" fill="var(--can)" stroke="#fff6bd" stroke-width="2"/>
+          <path d="M85 80v28m-14-14h28m-24-10 20 20m0-20-20 20" stroke="#fff6bd" stroke-width="1.7"/>
+          <path d="M85 76q3-14 18-8-5 11-18 8" fill="#006547"/>
+        </g>
+        <g x-show='flavor == "berry"'>
+          <path d="M76 94q8-7 13-22l6 19" stroke="#35153d" stroke-width="2.4" fill="none"/>
+          <path d="M88 74q-14-14-22 0 14 6 22 0" fill="#155b50"/>
+          <circle cx="75" cy="98" r="11" fill="var(--dark)"/><circle cx="95" cy="97" r="12" fill="#e62156"/>
+          <path d="M69 96q0-4 4-4m16 3q0-4 4-4" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <path d="M59 16h52l5 12v91l-6 8H60l-6-8V28z" fill="url(#shine)"/>
+        <path d="M59 15h52v5H59zm0 110h52v4H59z" fill="url(#metal)"/>
+        <path d="M61 17h48M61 126h48" stroke="white" stroke-opacity=".85"/>
+      </g>
+    </svg>
+  </template>
+  <main x-store="mix" x-persist="soda-v1"
+        x-value='[{"id":"orange","name":"Blood orange","cents":350,"qty":0},{"id":"lime","name":"Mint lime","cents":300,"qty":0},{"id":"berry","name":"Wild cherry","cents":400,"qty":0}]'>
+    <h1>Soda shop</h1>
+    <p>Mix any six cans for $3 off. Reload the page to try your saved basket.</p>
+    <div class="shop" x-calc="sum(store.mix, qty)" x-as="count">
+      <ul class="shelf" aria-label="Choose flavors">
+        <li x-for="drink in store.mix" x-key="drink.id" x-class="picked: drink.qty > 0">
+          <div class="art" x-use="can" x-bind="flavor: drink.id"
+               x-class='orange: drink.id == "orange", lime: drink.id == "lime", berry: drink.id == "berry"'></div>
+          <div class="name">
+            <h2 x-text="drink.name"></h2>
+            <span>$<span x-calc="drink.cents / 100" x-precision="2"></span> each</span>
+          </div>
+          <div class="stepper">
+            <button type="button" x-show="drink.qty == 0" disabled aria-label="Remove one">−</button>
+            <button type="button" x-show="drink.qty > 0" x-when="drink.qty > 0" x-decrement="drink.qty" hidden>
+              <span aria-hidden="true">−</span><span class="sr">Remove one <span x-text="drink.name"></span></span>
+            </button>
+            <span class="quantity" x-text="drink.qty"></span>
+            <button type="button" x-show="drink.qty < 12" x-when="drink.qty < 12" x-increment="drink.qty">
+              <span aria-hidden="true">+</span><span class="sr">Add one <span x-text="drink.name"></span></span>
+            </button>
+            <button type="button" x-show="drink.qty == 12" disabled aria-label="Add one" hidden>+</button>
+          </div>
+        </li>
+      </ul>
+      <section class="receipt" x-calc="sum(store.mix, cents * qty)" x-as="subtotal">
+        <div class="receipt-head">
+          <h2>Your mix</h2>
+          <button type="button" x-reset="store.mix" x-show="count > 0" hidden>Clear basket</button>
+        </div>
+        <div class="offer" x-class="earned: count >= 6">
+          <div class="stamps" aria-hidden="true">
+            <i x-class="ink: count >= 1"></i><i x-class="ink: count >= 2"></i>
+            <i x-class="ink: count >= 3"></i><i x-class="ink: count >= 4"></i>
+            <i x-class="ink: count >= 5"></i><i x-class="ink: count >= 6"></i>
+          </div>
+          <span x-show="count < 6"><b x-calc="6 - count"></b> more for $3 off</span>
+          <span x-show="count >= 6" hidden>$3 discount applied</span>
+        </div>
+        <div class="lines">
+          <p x-show="!count">Use the + buttons to add a can.</p>
+          <div class="line" x-for="drink in store.mix" x-key="drink.id" x-show="drink.qty > 0">
+            <span><b x-text="drink.qty"></b> × <span x-text="drink.name"></span></span>
+            <span>$<b x-calc="drink.cents * drink.qty / 100" x-precision="2"></b></span>
+          </div>
+        </div>
+        <div class="bottom" x-calc="min(1, floor(count / 6)) * 300" x-as="discount">
+          <div class="line saved" x-show="discount > 0" hidden>
+            <span>Six-pack discount</span><span>−$<b x-calc="discount / 100" x-precision="2"></b></span>
+          </div>
+          <div class="line total" aria-live="polite">
+            <span>Total</span><strong>$<span x-calc="(subtotal - discount) / 100" x-precision="2"></span></strong>
+          </div>
+          <div class="line note">
+            <span><b x-text="count"></b> <span x-show="count == 1">can</span><span x-show="count != 1">cans</span></span>
+            <span>12 max per flavor</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <details>
+      <summary>How the basket works</summary>
+      <p><code>x-persist</code> saves the list in this browser. Each quantity change updates the total and fills a circle using <code>x-class</code>. This formula adds the line prices in cents and displays dollars.</p>
+      <pre><code>&lt;output
+  x-calc="sum(store.mix,
+    cents * qty) / 100"
+  x-precision="2"&gt;
+&lt;/output&gt;</code></pre>
+    </details>
+    <noscript>Enable JavaScript to run HTMLX.</noscript>
+  </main>
+</body>
+</html>

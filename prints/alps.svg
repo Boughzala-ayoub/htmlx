@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300">
+  <title>Zermatt, Switzerland</title>
+  <path fill="#f6ada1" d="M0 0h240v300H0z"/>
+  <circle cx="163" cy="112" r="48" fill="#ffe7a3"/>
+  <path d="M0 157 66 118l32 43 109-45 33 25v159H0z" fill="#a1698c"/>
+  <path fill="#414574" d="M0 215 73 143l39-79 22 11 31 66 75 71v88H0z"/>
+  <path fill="#fff6de" d="M25 191 73 143l39-79 22 11 31 66 59 56-69-40-20-33-11 10 10-29-13-14-8 33-26 19 19-34-35 52z"/>
+  <path fill="#1e315a" d="m0 175 67 29 114-25 59-38v159H0z"/>
+  <path fill="#9eacca" d="M0 236 240 177l-46 53 46 35v35H0z"/>
+  <path fill="#ffd3b1" d="m61 224 179-47-114 50 63 24-109 49H0l140-41z"/>
+  <path fill="#142845" d="M40 130 21 185h8L8 230h14L0 264h32l-3 36h19l-2-36h37l-24-34h11l-21-45h10zm159 78-16 35h8l-23 30h11l-19 27h80V177l-23 56z"/>
+  <path d="M152 54 240 82" stroke="#32345b" stroke-width="2"/>
+  <path fill="#a83835" d="M186 79h30v25h-30z"/><path fill="#302540" d="M199 69h4v13h-4zm-10 14h10v10h-10zm14 0h10v10h-10z"/>
+  <text x="120" y="39" text-anchor="middle" fill="#142041" font-family="Segoe UI, system-ui, sans-serif"
+        font-weight="900" font-size="22" letter-spacing="1.7">SWITZERLAND</text>
+</svg>

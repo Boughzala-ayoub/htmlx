@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee queue · HTMLX</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="coffee.css">
+  <script src="dist/htmlx.min.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5">
+        <path d="M12 6 3 16l9 10M28 6l9 10-9 10M24 1l-8 30"/>
+      </svg>
+      HTMLX
+      <small>v0.11.0</small>
+    </div>
+    <a class="other" href="member.html">Club card</a>
+    <a href="dist/htmlx.min.js" download aria-label="Download JS">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/>
+      </svg>
+      <span>Download JS</span>
+    </a>
+  </header>
+
+  <template x-component="ticket">
+    <svg class="cup" viewBox="0 0 72 72" x-attr="data-drink:item.drink" aria-hidden="true">
+      <rect width="72" height="72" rx="15" fill="currentColor"/>
+      <g class="hot">
+        <ellipse cx="35" cy="52" rx="26" ry="7" fill="#b16b4f" opacity=".32"/>
+        <ellipse cx="34" cy="49" rx="26" ry="8" fill="#fffaf1"/>
+        <path d="M49 31C68 25 62 46 48 44" fill="none" stroke="#fef4e4" stroke-width="5"/>
+        <path d="M14 27Q15 54 34 52Q53 52 54 27Z" fill="var(--ceramic)"/>
+        <path d="M18 31Q22 47 33 49" stroke="#fff" stroke-opacity=".32" stroke-width="2" fill="none"/>
+        <ellipse cx="34" cy="27" rx="20" ry="8" fill="#fffaf1"/>
+        <ellipse cx="34" cy="27.5" rx="17" ry="6.2" fill="#af582b"/>
+        <path class="milk" fill="#ffedcf" d="M35 31Q18 24 29 24Q33 24 34 26Q37 22 42 24Q48 26 35 31"/>
+        <path d="M29 17q-5-4 0-8M38 15q4-4 0-8" fill="none" stroke="#b8754b" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g class="cold">
+        <ellipse cx="36" cy="59" rx="19" ry="4" fill="#233854" opacity=".15"/>
+        <path d="M37 26l8-18h8" stroke="#285273" stroke-width="4" stroke-linejoin="round" fill="none"/>
+        <path d="M20 18h32l-4 41H24Z" fill="#fffaf1"/>
+        <path d="M23 24h26l-3 32H26Z" fill="var(--brew)"/>
+        <path d="M25 36q5-3 11 1t12-2l-2 21H26Z" fill="#ffe3b8" opacity=".75"/>
+        <path d="M30 27l7 2-2 6-7-2ZM40 24l6-1 1 6-6 1Z" fill="white" opacity=".65"/>
+        <rect x="17" y="17" width="38" height="5" rx="2.5" fill="#fff"/>
+      </g>
+    </svg>
+    <div class="order">
+      <small>#<span x-text="item.id"></span> · <span class="customer" x-text="item.customer"></span></small>
+      <strong x-text="item.drink"></strong>
+    </div>
+    <button type="button" x-show="!item.ready" x-patch="/api/orders/{item.id}" x-disabled="!active">
+      Mark ready <span class="sr">for <span x-text="item.customer"></span></span>
+    </button>
+    <button type="button" x-show="item.ready" x-delete="/api/orders/{item.id}" x-disabled="!active">
+      Picked up <span class="sr">by <span x-text="item.customer"></span></span>
+    </button>
+    <span class="failed" role="alert">Update failed. Refresh the board.</span>
+  </template>
+
+  <main x-state="active" x-value="true">
+    <div class="board" x-state="counts" x-value='{"making":0,"ready":0}'
+         x-get="/api/orders" x-as="orders" x-sse="/api/orders/events" x-sse-event="orders"
+         x-poll="5000" x-when="active">
+      <div class="heading">
+        <h1>Coffee queue</h1>
+        <div class="tools">
+          <span class="signal" role="status">
+            <span class="live">Live</span><span class="paused">Paused</span><span class="polling">Polling</span>
+            <span class="connecting">Connecting</span><span class="lost">Disconnected</span>
+          </span>
+          <button class="toggle" type="button" x-toggle="active">
+            <span x-show="active">Pause</span><span x-show="!active" hidden>Resume</span>
+          </button>
+        </div>
+      </div>
+      <p>Open a <a href="coffee.html" target="_blank" rel="noopener">second board</a> and add an order. Both tabs share the same queue.</p>
+
+      <form x-state="customer" x-value="" x-post="/api/orders" x-as="customer" x-optimistic='""' x-when="active">
+        <fieldset x-disabled="!active">
+          <label>Customer
+            <input name="customer" x-model="customer" placeholder="Guest" autocomplete="off" maxlength="22">
+          </label>
+          <label>Drink
+            <select name="drink">
+              <option>Flat white</option><option>Iced latte</option><option>Matcha</option><option>Espresso</option>
+            </select>
+          </label>
+          <button type="submit" class="add" x-disabled="orders.length >= 24">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2v16M2 10h16"/></svg>
+            Add order
+          </button>
+        </fieldset>
+        <div role="status">
+          <span x-error hidden>Couldn’t add this order. Check the queue and try again.</span>
+          <span x-show="orders.length >= 24" hidden>The queue is full. Pick up an order to make room.</span>
+        </div>
+      </form>
+
+      <div class="notice" x-error hidden role="alert">Couldn’t refresh orders. <button x-reload>Try again</button></div>
+      <div class="lanes">
+        <section class="making" x-state="stage" x-value="false">
+          <h2>Making <span x-text="counts.making"></span></h2>
+          <ul aria-label="Making">
+            <li x-for="order in orders" x-key="order.id" x-where="ready:stage" x-count="counts.making"
+                x-use="ticket" x-bind="item:order,active" x-attr="data-ticket:order.id"></li>
+          </ul>
+          <p x-show="!counts.making" hidden>All caught up. Add a drink above.</p>
+        </section>
+        <section class="ready" x-state="stage" x-value="true">
+          <h2>Ready for pickup <span x-text="counts.ready"></span></h2>
+          <ul aria-label="Ready for pickup">
+            <li x-for="order in orders" x-key="order.id" x-where="ready:stage" x-count="counts.ready"
+                x-use="ticket" x-bind="item:order,active" x-attr="data-ticket:order.id"></li>
+          </ul>
+          <p x-show="!counts.ready" hidden>Finished drinks will appear here.</p>
+        </section>
+      </div>
+      <div class="foot">
+        <span aria-live="polite"><b x-text="orders.length"></b> total · <b x-text="counts.ready"></b> ready</span>
+        <button type="button" x-reload x-disabled="!active">Refresh board</button>
+      </div>
+    </div>
+    <details>
+      <summary>How live updates work</summary>
+      <div class="guide">
+        <p>The server sends an <code>orders</code> event when a ticket changes. HTMLX reads the latest JSON and updates both columns. If the stream drops, the board checks every five seconds until it reconnects.</p>
+        <pre><code>&lt;div x-get="/api/orders"
+     x-as="orders"
+     x-sse="/api/orders/events"
+     x-sse-event="orders"
+     x-poll="5000"&gt;
+  &lt;p x-for="ticket in orders"
+     x-key="ticket.id"
+     x-text="ticket.drink"&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </details>
+    <p class="tip">The local server keeps the queue in memory. Restarting it restores the sample orders.</p>
+    <noscript>Enable JavaScript and run the HTMLX demo server to use the queue.</noscript>
+  </main>
+</body>
+</html>

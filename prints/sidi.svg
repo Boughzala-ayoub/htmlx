@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300">
+  <title>Sidi Bou Saïd, Tunisia</title>
+  <path fill="#77d6eb" d="M0 0h240v300H0z"/>
+  <circle cx="168" cy="100" r="37" fill="#ffde62"/>
+  <path fill="#178dcc" d="M0 127h240v94H0z"/>
+  <path fill="#1955a9" d="M0 147q39 9 116 0t124 4v70H0z"/>
+  <path fill="#fffce7" d="M151 139l10-19v19zm12 0v-12l6 12zm-14 3h23l-5 4h-14z"/>
+  <path fill="#fbf4d8" d="M0 75 89 100V300H0zm116 113v-62h9v-8h19v8h6v53h46v-65h44v186H83l-40-60 30-59z"/>
+  <path fill="#477bde" d="M0 69 93 95v10L0 79zm126 48q10-26 19 0zm3 24h4v9h-4zm10 0h4v9h-4zm55-27 46-14v12l-46 10z"/>
+  <path fill="#95c6de" d="m90 107 19 16v81l-19 39zM0 287l90-56 41 12-22 5 64 13-35 9 102 30H0zm180-86 16-26 44-6v57z"/>
+  <path fill="#1540a5" d="M14 250v-85a29 32 0 0 1 58 0v68zM203 139h23v25h-23z"/>
+  <path d="M43 133v110m-20-94 40 13m-40 60 40-8m-40-17 40-3" stroke="#3385e7" stroke-width="3"/>
+  <g fill="#ffc445"><circle cx="36" cy="194" r="3"/><circle cx="50" cy="193" r="3"/></g>
+  <path fill="#005658" d="M240 193q-24-26-15-59-14-12-22-4-12-17-23-8-13-22-30-23 18 0 33-28l23 6 34-19zM0 300v-36q4-32 13-9 8-36 20-8 33-12 22 17 21-5 32 36z"/>
+  <g fill="#f84371">
+    <circle cx="219" cy="93" r="25"/><circle cx="180" cy="90" r="13"/><circle cx="199" cy="107" r="14"/><circle cx="157" cy="99" r="7"/><circle cx="235" cy="130" r="10"/>
+    <circle cx="45" cy="268" r="11"/><circle cx="25" cy="253" r="9"/><circle cx="8" cy="276" r="13"/><circle cx="66" cy="287" r="8"/>
+  </g>
+  <text x="120" y="39" text-anchor="middle" fill="#142041" font-family="Segoe UI, system-ui, sans-serif"
+        font-weight="900" font-size="22" letter-spacing="1.7">TUNISIA</text>
+</svg>

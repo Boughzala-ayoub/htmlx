@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trail planner · HTMLX</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/demo.css">
+  <link rel="stylesheet" href="/trails.css">
+  <script src="/dist/htmlx.min.js" defer></script>
+</head>
+<body x-store="trip" x-value='{"name":"Weekend away","days":[]}'>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5">
+        <path d="M12 6 3 16l9 10M28 6l9 10-9 10M24 1l-8 30"/>
+      </svg>
+      HTMLX
+      <small>v0.11.0</small>
+    </div>
+    <a class="other" href="/components.html">Postcards</a>
+    <a href="/dist/htmlx.min.js" download aria-label="Download JS">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+        <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/>
+      </svg>
+      <span>Download JS</span>
+    </a>
+  </header>
+
+  <template x-component="landscape">
+    <svg viewBox="0 0 400 270" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <g x-show='scene == "pine-lake"'>
+        <path fill="#abdce5" d="M0 0H400V270H0z"/>
+        <circle fill="#fff4ce" cx="285" cy="69" r="38"/>
+        <path fill="#709ac1" d="M0 151 69 66l44 40 55-74 78 96 71-45 83 49v138H0z"/>
+        <path fill="#f8f5df" d="m40 101 29-35 31 28-28-12-5 13-5-9zm80-4 48-65 65 80-49-39-10 13-15-24-6 19-8-4z"/>
+        <path fill="#426b96" d="m168 32 16 41 49 39 22 32-34-5-42-48-2-14zM0 94l105 47 43-17 57 25 95-27 100-38v100H0z"/>
+        <path fill="#1f666f" d="M0 111q66 3 129 49l70 5 90-14 111-39v102H0z"/>
+        <path fill="#48b8b2" d="M0 171h400v99H0z"/>
+        <path fill="#92d8c5" d="m121 177 211 3-61 5-59 26-68-24-59-2zm-18 51 193-5-43 8-136 3z"/>
+        <path fill="#fffbcd" d="M269 177h54l-45 3zm-16 25 54 3-70 2zm-139 9h58l-37 3z"/>
+        <path fill="#144e56" d="M0 154q87 31 171 46L0 213zm400 5-133 36 133 11z"/>
+        <path fill="#123c46" d="M0 182q89 20 140 63l99 25H0zm400 24-88 27-54 37h142z"/>
+        <g fill="#103b3c">
+          <path d="m27 68-25 72 12-4-23 41h15l-26 43h97l-25-43h12l-22-41 11 4z"/>
+          <path d="m82 125-18 49 9-3-18 33h11l-18 32h69l-19-32h10l-16-33 9 3zm285-44-21 57 11-5-23 47h13l-27 48h92l-28-48h15l-21-47 9 5z"/>
+          <path d="m324 153-13 34 6-2-12 23 6-1-16 30h59l-18-29h8l-13-23 6 2z"/>
+        </g>
+        <path stroke="#fffceb" stroke-linecap="round" stroke-width="3" d="M149 197h50m21 24h39m-77 20h43"/>
+      </g>
+      <g x-show='scene == "red-arch"'>
+        <path fill="#fedc98" d="M0 0H400V270H0z"/>
+        <circle fill="#fff5c4" cx="213" cy="108" r="52"/>
+        <path fill="#f5a270" d="M0 184 71 157l40 1 31-17h39l30 28 52-26h36l101 28v99H0z"/>
+        <path fill="#d2654d" d="M0 195q157-32 251-5l149-27v107H0z"/>
+        <path fill="#903941" d="m0 43 64 6 28-23 112-5 98 27 35 52 3 76 60 18v36l-126-34-19-29-6-41-21-27-38-8-33 8-26 44-7 44-124 35z"/>
+        <path fill="#df5c36" d="m0 12 86 8 35-13 107 7 55 32 40 73-28 57-21-36-13-38-33-28-40-11-42 8-47 47-24 74-75 9z"/>
+        <path fill="#ff9350" d="m0 12 86 8 35-13 107 7 55 32-76-11-76-2-54 27-77 7zm112 58-74 17-38-2v17l74-9zm163 2 26 38 19 3-19-32z"/>
+        <path fill="#a63730" d="m0 141 61-25 39 1-37 23-25 53L0 201zm173-80 64 13 22 25-42-23z"/>
+        <path fill="#652a39" d="M0 221q58-19 128-20l86 29 186-29v69H0z"/>
+        <path fill="#f2985c" d="M0 233q147-45 251-18-116 6-81 22t106 33H0z"/>
+        <path fill="#ffcf80" d="M140 270q-59-25-4-40l115-15-78 19q-45 11 35 36z"/>
+        <path fill="#412c40" d="m0 233 53 12 42 25H0zm400-46-55 27-15 19-76 37h146z"/>
+        <path d="M357 225v-79m-19 29v14q0 10 19 10m22-41v12q0 14-22 14" stroke="#412c40" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </g>
+      <g x-show='scene == "gull-point"'>
+        <path fill="#acd6fc" d="M0 0H400V270H0z"/>
+        <circle fill="#ffedbd" cx="93" cy="81" r="43"/>
+        <path fill="#f9f0db" d="M0 77h133l-30 5H0zm79 19h123l-21 4H62z"/>
+        <path fill="#679ec6" d="m0 133 72-16 39 7 15 10 31 8H0z"/>
+        <path fill="#2475b4" d="M0 139h400v131H0z"/>
+        <path fill="#53b8cb" d="M0 176q104-30 253-13l147-15v122H0z"/>
+        <path fill="#b1e2de" d="M0 210q105-34 247-34l125 58-169 36H0z"/>
+        <path fill="#fff9e1" d="m26 153 131-3-65 7zm-12 30 142-13-27 6zm22 32q126-34 183-24l-5 9q-82-8-178 15z"/>
+        <path fill="#294c69" d="m400 94-83 20-68 13-52 29-66 35 34 9 92 13 37 25 106 32z"/>
+        <path fill="#67905a" d="m400 94-83 20-68 13-52 29-31 17 68-12 41-14 36 5 89-18z"/>
+        <path fill="#fffcdf" d="m258 139 10-80h23l11 80z"/>
+        <path fill="#ef543b" d="m265 80 29-1 3 21h-35zm-5 39h39l3 20h-44z"/>
+        <path fill="#273955" d="M263 57h33v7h-33zm5-3V36h23v18zm-6-18 17-15 19 15zm13 103v-12a5 5 0 0 1 10 0v12z"/>
+        <path fill="#ffde73" d="M272 41h15v10h-15z"/>
+        <path fill="#133b51" d="m400 146-73 32-44 42-115 50h232z"/>
+        <path fill="#91af5a" d="m400 141-80 32-46 42-132 55h50l139-49 69-46z"/>
+        <path d="M156 53q12-3 18 6 6-10 18-10m-6 30q7-3 13 3 3-7 12-7" stroke="#234256" fill="none" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </template>
+
+  <template x-component="plan-link">
+    <a x-link href="/trails/plan">My plan <span class="count" x-text="store.trip.days.length"></span></a>
+  </template>
+  <template x-component="trail-stats">
+    <div class="stats">
+      <span x-text="trail.length"></span><span x-text="trail.time"></span><span x-text="trail.grade"></span>
+    </div>
+  </template>
+
+  <div class="heading">
+    <h1>Trail planner</h1>
+    <nav aria-label="Trail planner">
+      <a x-link href="/trails">Explore</a>
+      <div x-use="plan-link"></div>
+    </nav>
+  </div>
+  <main x-router>
+    <template x-route="/trails" x-title="Explore trails · HTMLX">
+      <section class="catalog" x-get="/api/trails" x-as="trails" aria-label="Explore trails">
+        <p>Choose a trail to see the route and add a day to your trip.</p>
+        <p x-loading hidden>Loading trails…</p>
+        <p x-error hidden>Trails unavailable. <button x-reload>Try again</button></p>
+        <div class="grid">
+          <a class="trail" x-for="trail in trails" x-key="trail.slug" x-link="/trails/{trail.slug}">
+            <div class="art" x-use="landscape" x-bind="scene: trail.slug"></div>
+            <div class="caption">
+              <span class="terrain" x-text="trail.terrain"></span>
+              <h2 x-text="trail.name"></h2>
+              <div x-use="trail-stats" x-bind="trail"></div>
+              <span class="go" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </template>
+    <template x-route="/trails/:slug" x-title="Trail details · HTMLX">
+      <section class="details" x-get="/api/trails/{route.params.slug}" x-as="trail"
+               x-on="load" aria-label="Trail details">
+        <a href="/trails" x-link>← All trails</a>
+        <p x-loading hidden>Loading trail…</p>
+        <div x-error hidden class="notice">
+          <h2>Trail unavailable</h2>
+          <p>Check the trail address or try again.</p>
+          <button x-reload>Try again</button>
+        </div>
+        <div class="detail" x-success hidden x-on="htmlx:add" x-append="store.trip.days" x-from="$event">
+          <div class="art" x-use="landscape" x-bind="scene: trail.slug"></div>
+          <div class="caption">
+            <span class="terrain" x-text="trail.terrain"></span>
+            <h2 x-text="trail.name"></h2>
+            <div x-use="trail-stats" x-bind="trail"></div>
+            <p x-text="trail.description"></p>
+            <div x-state="added" x-value="false" x-on="htmlx:add" x-set="added" x-to="true">
+              <button class="primary" x-show="!added" x-emit="add" x-from="trail">Add to plan</button>
+              <a class="primary" x-show="added" hidden href="/trails/plan" x-link>Added · View plan →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </template>
+    <template x-route="/trails/plan" x-title="My plan · HTMLX">
+      <section class="plan">
+        <p>Your plan stays with you as you browse. A full reload starts a new trip.</p>
+        <div class="sheet">
+          <label>Trip name <input x-model="store.trip.name" maxlength="60" placeholder="Untitled trip"></label>
+          <div x-if="!store.trip.days.length" class="empty">
+            <h2>No hikes planned yet</h2>
+            <a x-link href="/trails">Find your first trail →</a>
+          </div>
+          <ol>
+            <li x-for="day in store.trip.days">
+              <a x-link="/trails/{day.slug}">
+                <div class="art" x-use="landscape" x-bind="scene: day.slug"></div>
+                <div><strong x-text="day.name"></strong><div x-use="trail-stats" x-bind="trail: day"></div></div>
+              </a>
+              <button x-remove="day">Remove</button>
+            </li>
+          </ol>
+          <div class="tools" x-show="store.trip.days.length">
+            <a href="/trails" x-link>+ Add a day</a>
+            <button x-reset="store.trip.days">Clear plan</button>
+          </div>
+        </div>
+      </section>
+    </template>
+    <template x-route="*" x-title="Page not found · HTMLX">
+      <section class="notice">
+        <h2>Page not found</h2>
+        <p>No trail page matches <code x-text="route.path"></code>.</p>
+        <a x-link x-replace href="/trails">Return to all trails →</a>
+      </section>
+    </template>
+  </main>
+  <aside class="inspector" aria-label="Live routing data">
+    <div><span>Current path</span><code x-text="route.path"></code></div>
+    <div><span>Shared trip</span><strong x-text="store.trip.name"></strong><span x-show="!store.trip.name">Untitled trip</span></div>
+    <div><span>Planned days</span><strong x-text="store.trip.days.length"></strong></div>
+  </aside>
+  <details>
+    <summary>How the routes work</summary>
+    <p>Each link changes the URL. Back and Forward switch the active template. The trip lives on the page outside the router, so switching views keeps your edits.</p>
+    <pre><code>&lt;main x-router&gt;
+  &lt;template
+    x-route="/trails/:slug"&gt;
+    &lt;h2
+      x-text="route.params.slug"&gt;
+    &lt;/h2&gt;
+  &lt;/template&gt;
+&lt;/main&gt;</code></pre>
+  </details>
+  <a href="/cart.html">Try the soda shop cart →</a>
+  <noscript>Enable JavaScript to run HTMLX.</noscript>
+</body>
+</html>

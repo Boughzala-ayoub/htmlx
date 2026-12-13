@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Postcard club · HTMLX</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="member.css">
+  <script src="dist/htmlx.min.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5">
+        <path d="M12 6 3 16l9 10M28 6l9 10-9 10M24 1l-8 30"/>
+      </svg>
+      HTMLX
+      <small>v0.11.0</small>
+    </div>
+    <a class="other" href="requests.html" aria-label="Record queue">Queue</a>
+    <a href="dist/htmlx.min.js" download aria-label="Download JS">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/>
+      </svg>
+      <span>Download JS</span>
+    </a>
+  </header>
+  <main x-state="member" x-value='{"name":"Lina Ben Ali","handle":"lina","cover":"sidi"}'>
+    <h1>Postcard club</h1>
+    <p>Pick a stamp and save your card. It updates while the server checks your changes.</p>
+    <div class="desk" x-state="draft" x-value='{"name":"Lina Ben Ali","handle":"lina","cover":"sidi"}'>
+      <section class="editor" x-state="check" x-value='{"ok":false,"message":""}'>
+        <form x-state="simulate" x-value="false" x-put="/api/member?fail={simulate}"
+              x-body="draft" x-as="member" x-optimistic x-when="check.ok">
+          <label for="name">Display name</label>
+          <input type="text" id="name" x-model="draft.name" required maxlength="32" pattern=".*\S.*" autocomplete="off">
+          <label for="handle">Handle</label>
+          <div class="handle">
+            <span aria-hidden="true">@</span>
+            <input type="text" id="handle" aria-describedby="availability" x-model="draft.handle"
+                   required pattern="[a-zA-Z0-9_]{3,16}" maxlength="16" autocomplete="off" spellcheck="false">
+          </div>
+          <span hidden x-watch="draft.handle" x-set="check.ok" x-to="false"></span>
+          <div id="availability" role="status" x-get="/api/handle?name={draft.handle}"
+               x-as="check" x-watch="draft.handle" x-delay="240">
+            <span x-loading>Checking handle…</span>
+            <span x-success hidden x-text="check.message" x-class="available:check.ok, taken:!check.ok"></span>
+            <span x-error hidden>Check failed. <button type="button" x-reload>Retry</button></span>
+          </div>
+          <fieldset>
+            <legend>Postage stamp</legend>
+            <label>
+              <input type="radio" name="cover" value="sidi" x-model="draft.cover" aria-label="Tunisia">
+              <img src="prints/sidi.svg" alt="" width="60" height="75">
+            </label>
+            <label>
+              <input type="radio" name="cover" value="fuji" x-model="draft.cover" aria-label="Japan">
+              <img src="prints/fuji.svg" alt="" width="60" height="75">
+            </label>
+            <label>
+              <input type="radio" name="cover" value="tram" x-model="draft.cover" aria-label="Portugal">
+              <img src="prints/tram.svg" alt="" width="60" height="75">
+            </label>
+            <label>
+              <input type="radio" name="cover" value="arch" x-model="draft.cover" aria-label="Morocco">
+              <img src="prints/arch.svg" alt="" width="60" height="75">
+            </label>
+          </fieldset>
+          <label class="simulate"><input type="checkbox" x-model="simulate"> Simulate a failed save</label>
+          <div class="buttons">
+            <button class="save" disabled x-disabled="!check.ok" type="submit">Save card</button>
+            <button type="button" hidden x-loading x-cancel>Cancel</button>
+          </div>
+          <div class="status" role="status">
+            <span x-loading hidden>Saving your card…</span>
+            <span x-success hidden>Last save confirmed.</span>
+            <span x-error hidden>Save failed. Your previous card is back.</span>
+          </div>
+        </form>
+      </section>
+      <section class="stage" aria-label="Member card" aria-live="polite">
+        <article>
+          <div class="mail">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="1.5" y="2" width="29" height="20" rx="3"/>
+              <path d="m2 4 14 10L30 4M2 20l10-9m8 0 10 9"/>
+            </svg>
+            Postcard club
+          </div>
+          <div class="stamp"><img x-src="prints/{member.cover}.svg" alt="" width="104" height="130"></div>
+          <div class="recipient">
+            <strong x-text="member.name"></strong>
+            <span>@<span x-text="member.handle"></span></span>
+          </div>
+          <div class="serial"><span>Member · 0042</span><span>Air mail</span></div>
+        </article>
+        <p>Try <b>club</b> for a taken handle. To see the card revert, change the stamp, tick <b>Simulate a failed save</b> and save again.</p>
+      </section>
+    </div>
+
+    <details>
+      <summary>How the card works</summary>
+      <div class="guide">
+        <section>
+          <h2>Check a handle</h2>
+          <p>Editing the handle cancels the previous check. After 240 ms without another change, HTMLX sends the latest handle.</p>
+          <pre><code>&lt;div x-get="/api/handle?name={draft.handle}"
+     x-watch="draft.handle"
+     x-delay="240"
+     x-as="check"&gt;
+  &lt;span x-success
+        x-text="check.message"&gt;
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+        <section>
+          <h2>Preview a save</h2>
+          <p>On submit, HTMLX copies the draft into the card. The response confirms it or restores the last saved version. Your draft stays editable.</p>
+          <pre><code>&lt;form x-put="/api/member"
+      x-as="member"
+      x-body="draft"
+      x-optimistic&gt;
+  &lt;button&gt;Save card&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </section>
+      </div>
+    </details>
+    <p class="tip">This demo uses the local HTMLX server. Reload to reset the card.</p>
+    <a href="catalog.html">Browse the print shop →</a>
+    <a href="coffee.html">Try the live coffee queue →</a>
+  </main>
+</body>
+</html>

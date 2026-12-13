@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300">
+  <title>Lisbon, Portugal</title>
+  <path fill="#77cbbf" d="M0 0h240v300H0z"/>
+  <circle cx="132" cy="125" r="43" fill="#ffe6b2"/>
+  <path fill="#ed8152" d="M0 51l72 32v126H0zm78 62 28 13v60H78zm118-19 44-45v149h-44z"/>
+  <path fill="#f9c888" d="M72 83 85 77v113H72zm90 35 36-33v106h-36z"/>
+  <path fill="#153e4e" d="M10 89l19 6v29l-19-4zm34 11 14 5v25l-14-4zm-34 42 19 3v37H10zm34 3 14 2v32H44zm163-33 21-11v26l-21 8zm0 34 21-6v31h-21z"/>
+  <path fill="#faedc9" d="m0 183 120-9 120 2v124H0z"/>
+  <path d="M-20 300 143 175M63 300l92-125M159 300l12-125m42 125-31-125" fill="none" stroke="#9b6452" stroke-width="5"/>
+  <path d="m0 60 240 70m0-68-240 75m139-6-14-36" fill="none" stroke="#284659" stroke-width="2"/>
+  <path fill="#223747" d="m138 241-44 9-48-11v-98l15-16h99l29 12v78z"/>
+  <path fill="#ffb612" d="M46 149q0-13 16-13h63q14 0 14 13v79q-46 11-93 0zm93 0 50-10v65l-50 24z"/>
+  <path fill="#285267" d="M54 150h23v34H54zm28 0h21v34H82zm26 0h23v34h-23zm37 3 12-3v27l-12 5zm17-4 9-2v25l-9 4zm14-3 8-2v23l-8 3z"/>
+  <path fill="#fff0cd" d="M46 188h93v22H46z"/>
+  <circle fill="#152f49" cx="93" cy="202" r="11"/><circle fill="#fff3d2" cx="93" cy="202" r="7"/>
+  <path fill="#1b6863" d="M0 300v-52l13 13 2-45 18 41 18-12-3 27 39 28zm240 0h-50l29-18-4-17 25-12z"/>
+  <text x="120" y="39" text-anchor="middle" fill="#142041" font-family="Segoe UI, system-ui, sans-serif"
+        font-weight="900" font-size="22" letter-spacing="1.7">PORTUGAL</text>
+</svg>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reactive counter · HTMLX</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css">
+  <script src="dist/htmlx.min.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5">
+        <path d="M12 6 3 16l9 10M28 6l9 10-9 10M24 1l-8 30"/>
+      </svg>
+      HTMLX
+      <small>v0.11.0</small>
+    </div>
+    <a class="other" href="index.html">Packing list</a>
+    <a href="dist/htmlx.min.js" download aria-label="Download JS">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+        <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/>
+      </svg>
+      <span>Download JS</span>
+    </a>
+  </header>
+  <main>
+    <h1>Reactive counter</h1>
+    <p>Press + or − to change <code>count</code>. Both displays read the same value.</p>
+    <section class="example" x-state="count" x-value="0" aria-label="Counter example">
+      <div class="preview">
+        <div class="counter">
+          <div class="screen">
+            <output x-text="count" aria-label="Count">0</output>
+          </div>
+          <button type="button" x-decrement="count" aria-label="Decrease count">−</button>
+          <button type="button" x-increment="count" aria-label="Increase count">+</button>
+          <button type="button" x-reset="count">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v5h5M3.4 8a7 7 0 1 1 .5 5"/>
+            </svg>
+            Reset
+          </button>
+        </div>
+      </div>
+      <div class="source">
+        <div class="filename"><span aria-hidden="true">&lt;/&gt;</span> counter.html</div>
+        <pre><code>&lt;<b>section</b> <i>x-state</i>=<em>"count"</em> <i>x-value</i>=<em>"0"</em>&gt;
+  &lt;<b>output</b> <i>x-text</i>=<em>"count"</em>&gt;&lt;/<b>output</b>&gt;
+
+  &lt;<b>button</b> <i>x-decrement</i>=<em>"count"</em>&gt;<span>−</span>&lt;/<b>button</b>&gt;
+  &lt;<b>button</b> <i>x-increment</i>=<em>"count"</em>&gt;<span>+</span>&lt;/<b>button</b>&gt;
+  &lt;<b>button</b> <i>x-reset</i>=<em>"count"</em>&gt;<span>Reset</span>&lt;/<b>button</b>&gt;
+&lt;/<b>section</b>&gt;</code></pre>
+        <div class="live">
+          Live state
+          <code>count = <strong x-text="count">0</strong></code>
+        </div>
+      </div>
+    </section>
+    <p class="tip">Save the script beside your HTML file and add
+      <code>&lt;script src="htmlx.min.js" defer&gt;&lt;/script&gt;</code> to the head.</p>
+    <noscript>Enable JavaScript to run the HTMLX library.</noscript>
+    <a href="requests.html">Try HTTP on the local server →</a>
+    <a href="components.html">Try reusable postcard components →</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300">
+  <title>Marrakech, Morocco</title>
+  <path fill="#ef9964" d="M0 0h240v300H0z"/>
+  <path fill="#b94638" d="M14 300V140Q14 83 120 57q106 26 106 83v160z"/>
+  <path fill="#ffca78" d="M33 300V144q0-47 87-76 87 29 87 76v156z"/>
+  <circle fill="#fff3c0" cx="137" cy="133" r="36"/>
+  <path fill="#d56643" d="M33 240v-74h37v18h51v-21h26v-41h9v-14h4v14h9v56h38v62z"/>
+  <path fill="#a83634" d="M33 199h56v-25h23v37h17v-22h47v-22h31v73H33z"/>
+  <path fill="#f9cb91" d="M0 240h240v60H0z"/>
+  <path fill="#168780" d="M90 240h60l66 60H24z"/>
+  <path fill="#ace3bd" d="M91 248h38l-23 4h36l-48 6zm-32 36h80l-41 5H50z"/>
+  <path fill="#154a4a" d="M0 300v-33l19 8Q2 242 8 212l24 36q-7-42 1-83-25 16-32 3 15-24 35-21-20-28-31-25 46-11 47 20 19-31 49-13-24 3-31 20 33-8 36 17-29-9-49-3l22 21q-31-2-34-16l-3 71 30-31-15 55 19-4-36 41zm240 0h-54l9-28-22-37 29 20q-6-36 12-64l5 50 21-19z"/>
+  <text x="120" y="39" text-anchor="middle" fill="#142041" font-family="Segoe UI, system-ui, sans-serif"
+        font-weight="900" font-size="22" letter-spacing="1.7">MOROCCO</text>
+</svg>

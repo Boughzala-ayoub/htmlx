@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300">
+  <title>Mount Fuji, Japan</title>
+  <path fill="#ffd8ae" d="M0 0h240v300H0z"/>
+  <circle fill="#f45437" cx="75" cy="106" r="52"/>
+  <path d="M0 103h82l-46 4h57l-52 5H0zm161-23h79v5h-63l28-3z" fill="#fff2d0"/>
+  <path fill="#245380" d="M0 184q63-24 120-85h22q39 53 98 70v131H0z"/>
+  <path fill="#fffae9" d="m62 149 58-50h22q12 19 34 37l-26-9 5 14-19-19-7 14-5-15-38 33 14-22z"/>
+  <path fill="#17375c" d="M0 161q47-15 87 18 66-30 119-9l34-22v152H0z"/>
+  <path fill="#65abae" d="M0 188h240v112H0z"/>
+  <path fill="#ffe4ae" d="M0 195h159l-85 7 67 2-65 6 33 3L0 225z"/>
+  <path fill="#c7372b" d="M167 171h6v62h-6zm33 0h6v62h-6zm-41 13h55v5h-55zm-5-17h65v7h-65z"/>
+  <path d="M148 163q39 8 77 0l-5 7q-34 5-67 0z" fill="#242344"/>
+  <path fill="#102f42" d="M0 225q32-30 73 25l63 17q73-61 104-42v75H0zM0 83q23 33 120 80-76-25-89-39l17 38-48-45z"/>
+  <g fill="#fe8495">
+    <circle cx="8" cy="78" r="17"/><circle cx="23" cy="105" r="21"/><circle cx="44" cy="120" r="13"/><circle cx="70" cy="138" r="15"/><circle cx="102" cy="151" r="9"/><circle cx="47" cy="157" r="10"/>
+    <circle cx="193" cy="279" r="26"/><circle cx="230" cy="254" r="24"/><circle cx="154" cy="296" r="19"/>
+  </g>
+  <text x="120" y="39" text-anchor="middle" fill="#142041" font-family="Segoe UI, system-ui, sans-serif"
+        font-weight="900" font-size="22" letter-spacing="1.7">JAPAN</text>
+</svg>
