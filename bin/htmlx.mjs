@@ -19,10 +19,10 @@ try {
   } else if (command === '--version' || command === '-v') {
     console.log(version)
   } else if (command === 'create') {
-    await createCLI(args)
+    await createCLI(args, 'htmlx create')
   } else if (command === 'check') {
     const { checkCLI } = await import('../dist/check.mjs')
-    process.exitCode = await checkCLI(args)
+    process.exitCode = await checkCLI(args, 'htmlx check')
   } else if (command === 'mcp') {
     if (args.length && (args.length !== 2 || args[0] !== '--root' || !args[1])) {
       throw Error('Usage: htmlx mcp [--root EXISTING_DIRECTORY]')

@@ -32,13 +32,30 @@ export function check(file, source, standalone) {
   const components = new Set()
   const uses = []
   const runtimes = []
-  function visit(node, parent, channel, aliases, defaults, inert = false) {
+  // Keep the traversal off the JS call stack, even for deeply nested templates.
+  // Descendants share one symbol table. An exit frame restores only the
+  // bindings changed at this level before we visit the next sibling.
+  const pending = [{ node: doc, scope: new Map() }]
+  while (pending.length) {
+    const { node, scope, channel, inert, restore } = pending.pop()
+    if (restore) {
+      for (const [name, previous] of restore) {
+        if (previous === undefined) scope.delete(name)
+        else scope.set(name, previous)
+      }
+      continue
+    }
+    const saved = new Map()
+    const parent = { has: name => saved.has(name) ? saved.get(name) !== undefined : scope.has(name) }
+    function declare(name, binding) {
+      if (!saved.has(name)) saved.set(name, scope.get(name))
+      scope.set(name, binding)
+    }
     const attrs = new Map(node.attrs?.map(a => [a.name, a.value.trim()]))
     const has = key => attrs.has(key)
     const get = key => attrs.get(key)
     const first = names => names.find(has)
     const fail = (key, message) => report(node.sourceCodeLocation?.attrs?.[key] ?? node.sourceCodeLocation, message)
-    const scope = new Set(parent)
     const structural = first(['x-for', 'x-if', 'x-route'])
     const method = first(methods)
     const action = first(actions)
@@ -86,17 +103,14 @@ export function check(file, source, standalone) {
       if (!namePattern.test(alias) || !path || extra !== undefined) fail('x-for', 'Expected x-for="item in items".')
       else {
         reference('x-for', path, parent)
-        scope.add(alias)
-        aliases = new Map(aliases).set(alias, path)
-        defaults = new Map(defaults)
-        defaults.delete(alias)
+        declare(alias, { list: path })
         if (has('x-key') && (!pathPattern.test(get('x-key')) || get('x-key').split('.')[0] !== alias)) {
           fail('x-key', 'Use the row alias ' + alias + ' in x-key.')
         }
       }
       function field(key, value) {
         if (value !== '.' && !pathPattern.test(value)) return fail(key, 'Expected a field relative to the row.')
-        const sample = defaults.get(path)
+        const sample = scope.get(path)?.initial
         if (value.startsWith(alias + '.') && Array.isArray(sample) && sample.length &&
             sample.every(row => row == null || !Object.hasOwn(row, alias))) {
           fail(key, 'Use the row field ' + value.slice(alias.length + 1) + ' without the ' + alias + '. prefix.')
@@ -123,8 +137,7 @@ export function check(file, source, standalone) {
     if (!has('x-state') && !has('x-store')) for (const key of ['x-value', 'x-persist']) {
       if (has(key)) fail(key, key + ' needs x-state or x-store on the same element.')
     }
-    if (has('x-state')) scope.add(get('x-state'))
-    if (has('x-store')) scope.add('store.' + get('x-store'))
+    if (has('x-store') && has('x-state')) declare('store.' + get('x-store'), {})
     if (has('x-state') || has('x-store')) {
       const name = get('x-state') ?? 'store.' + get('x-store')
       const raw = get('x-value') ?? '0'
@@ -132,11 +145,7 @@ export function check(file, source, standalone) {
       try { initial = JSON.parse(raw) } catch {
         if (/^[{[]/.test(raw)) fail('x-value', 'Use valid JSON for objects and lists. Quote keys and strings with double quotes.')
       }
-      defaults = new Map(defaults).set(name, initial)
-      if (aliases.has(name)) {
-        aliases = new Map(aliases)
-        aliases.delete(name)
-      }
+      declare(name, { initial })
     }
     if (has('x-calc')) {
       // Compile using the browser grammar without evaluating the formula.
@@ -147,13 +156,13 @@ export function check(file, source, standalone) {
     }
     if (has('x-as')) {
       const name = get('x-as')
-      defaults = new Map(defaults)
-      defaults.delete(name)
+      const existing = scope.get(name)
+      if (existing?.initial !== undefined) declare(name, {})
       if (!method && !has('x-calc')) fail('x-as', 'x-as needs a request or x-calc.')
       else if (has('x-target')) fail('x-as', 'Choose x-as for JSON or x-target for trusted HTML.')
       else if (has('x-calc') && (!namePattern.test(name) || name === get('x-state'))) fail('x-as', 'Use a unique name for the calculation.')
       else if (!namePattern.test(name) || has('x-optimistic')) reference('x-as', name)
-      else scope.add(name)
+      else if (!existing) declare(name, {})
     }
     for (const key of paths) {
       if (!has(key)) continue
@@ -161,12 +170,12 @@ export function check(file, source, standalone) {
           pathPattern.test(get(key).slice(1))) continue
       reference(key, get(key))
     }
-    if (has('x-remove') && scope.has(get('x-remove')) && !aliases.has(get('x-remove'))) fail('x-remove', 'x-remove needs a row alias.')
+    if (has('x-remove') && scope.has(get('x-remove')) && !scope.get(get('x-remove')).list) fail('x-remove', 'x-remove needs a row alias.')
     if (has('x-model')) {
       const path = get('x-model').split('.')
       const root = path.splice(0, path[0] === 'store' && !scope.has('store') ? 2 : 1).join('.')
-      let value = defaults.get(root)
-      if (defaults.has(root)) for (const key of path) {
+      let value = scope.get(root)?.initial
+      if (value !== undefined) for (const key of path) {
         if (!value || typeof value !== 'object' || !Object.hasOwn(value, key)) {
           fail('x-model', 'Initialize the field "' + get('x-model') + '" in x-value before editing it.')
           break
@@ -249,7 +258,7 @@ export function check(file, source, standalone) {
     }
     if (has('x-watch')) {
       if (!action && !has('x-get')) fail('x-watch', 'x-watch needs a local action or x-get.')
-      const outputs = [get('x-reset-after'), action === 'x-remove' ? aliases.get(get(action)) :
+      const outputs = [get('x-reset-after'), action === 'x-remove' ? scope.get(get(action))?.list :
         action === 'x-emit' ? undefined : get(action ?? 'x-as')].filter(Boolean)
       for (const path of get('x-watch').split(',').map(path => path.trim())) {
         reference('x-watch', path)
@@ -287,12 +296,15 @@ export function check(file, source, standalone) {
 
     const children = node.content?.childNodes ?? node.childNodes ?? []
     const component = has('x-component')
-    for (const child of children) if (child.tagName) {
-      visit(child, component ? new Set(['*']) : scope, component ? undefined : request,
-        component ? new Map() : aliases, component ? new Map() : defaults, inert || !!node.content)
+    if (saved.size) pending.push({ scope, restore: saved })
+    const childScope = component ? new Map([['*', {}]]) : scope
+    for (let i = children.length - 1; i >= 0; i--) {
+      if (!children[i].tagName) continue
+      pending.push({
+        node: children[i], scope: childScope, channel: component ? undefined : request, inert: inert || !!node.content,
+      })
     }
   }
-  visit(doc, new Set(), undefined, new Map(), new Map())
   if (standalone) {
     if (!runtimes.length) report(null, 'Include a script named htmlx.min.js or htmlx.js.')
     if (runtimes.length > 1) report(runtimes[1], 'Load the HTMLX runtime only once.')
@@ -301,13 +313,13 @@ export function check(file, source, standalone) {
   return issues.sort((a, b) => a.line - b.line || a.column - b.column)
 }
 
-export async function checkCLI(args) {
+export async function checkCLI(args, command = 'node dist/check.mjs') {
   const json = args.includes('--json')
   const files = args.filter(arg => arg !== '--json' && arg !== '--page')
   const issues = []
   let usageError = false
   if (!files.length || files.some(file => file.startsWith('-'))) {
-    console.error('Usage: node dist/check.mjs [--page] [--json] file.html [more.html ...]')
+    console.error('Usage: ' + command + ' [--page] [--json] FILE.html [MORE.html ...]')
     return 2
   }
   for (const file of files) {

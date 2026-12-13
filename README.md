@@ -12,13 +12,15 @@ Use Node.js 22.12 or newer. Run these commands from a project folder to install 
 
 ```sh
 npm install htmlx-kit
-npx --no htmlx create inventory my-stock
-npx --no htmlx check --page my-stock/index.html
+npx --no -- htmlx create inventory my-stock
+npx --no -- htmlx check --page my-stock/index.html
 ```
 
-Open `my-stock/index.html`. The package installs the local `htmlx` command. The package named `htmlx` on npm belongs to a different project.
+Open `my-stock/index.html`. Run `npx --no -- htmlx --version` to check the installed version. The bare `--` passes flags through to the local `htmlx` command. The npm package named `htmlx` belongs to a different project.
 
-For a browser bundle, add `import "htmlx-kit"` to your browser entry point. For a plain HTML file, [use the CDN](#load-htmlx-from-a-cdn) or copy [the browser script](dist/htmlx.min.js). You can also download the [0.13.0 npm archive](https://github.com/Boughzala-ayoub/htmlx/releases/download/v0.13.0/htmlx-kit-0.13.0.tgz) from GitHub.
+For a plain HTML file, [use the CDN](#load-htmlx-from-a-cdn) or copy [the browser script](dist/htmlx.min.js). For a browser bundle, add `import "htmlx-kit"` to the client entry point. TypeScript picks up the types for `window.HTMLX` automatically. In Node, the same import leaves the server environment untouched. Call the [browser API](GUIDE.md#browser-integration) only on the client.
+
+You can also download the [0.13.1 npm archive](https://github.com/Boughzala-ayoub/htmlx/releases/download/v0.13.1/htmlx-kit-0.13.1.tgz) from GitHub.
 
 ## Build with AI
 
@@ -120,8 +122,8 @@ The [demo server](scripts/orders.mjs) sends an `orders` event after a change. Ea
 Paste this tag into the head of a page. The version and integrity hash go together. Update both when upgrading.
 
 ```html
-<script defer src="https://cdn.jsdelivr.net/gh/Boughzala-ayoub/htmlx@v0.13.0/dist/htmlx.min.js"
-        integrity="sha384-xPGLei4yMrloEdKr0CzSvnRYF1TgTmikkk1QnCrS8YN29u5WYlOaaE4F7yj4SZr9"
+<script defer src="https://cdn.jsdelivr.net/gh/Boughzala-ayoub/htmlx@v0.13.1/dist/htmlx.min.js"
+        integrity="sha384-YVm/HC1cGssYZQ5SUIvIhUZJ+u85MiDGChOR+xsGh3nQZxIYn0+pyKxLfZYPg9Ep"
         crossorigin="anonymous"></script>
 ```
 
@@ -163,7 +165,7 @@ Render user content with `x-text`. Reserve `x-target` for trusted HTML from your
 
 ## Work on the runtime
 
-The repository includes the built [readable](dist/htmlx.js) and [minified](dist/htmlx.min.js) scripts. The HTMLX 0.13.0 browser runtime has no package dependencies and is about 20 KiB with gzip. The npm package also installs the MCP SDK and Zod for the local server.
+The repository includes the built [readable](dist/htmlx.js) and [minified](dist/htmlx.min.js) scripts. The HTMLX 0.13.1 browser runtime is about 20 KiB with gzip. Installing `htmlx-kit` adds no other packages. The markup checker and MCP server ship as separate bundles that stay out of browser builds.
 
 To rebuild the scripts and start the server, run these commands from the repository root.
 

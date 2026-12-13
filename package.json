@@ -1,6 +1,6 @@
 {
   "name": "htmlx-kit",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "author": "Ayoub Boughzala",
   "repository": {
     "type": "git",
@@ -15,19 +15,26 @@
   "description": "Reactive HTML attributes, browser runtime, starter generator, markup checker and a local MCP server.",
   "browser": "./dist/htmlx.min.js",
   "main": "./dist/htmlx.min.js",
+  "types": "./index.d.ts",
   "jsdelivr": "./dist/htmlx.min.js",
   "unpkg": "./dist/htmlx.min.js",
   "exports": {
-    ".": "./dist/htmlx.min.js",
-    "./dist/htmlx.min.js": "./dist/htmlx.min.js",
-    "./dist/htmlx.js": "./dist/htmlx.js",
+    ".": {
+      "types": "./index.d.ts",
+      "browser": "./dist/htmlx.min.js",
+      "node": "./node.mjs",
+      "default": "./dist/htmlx.min.js"
+    },
+    "./dist/htmlx.min.js": { "types": "./index.d.ts", "default": "./dist/htmlx.min.js" },
+    "./dist/htmlx.js": { "types": "./index.d.ts", "default": "./dist/htmlx.js" },
     "./package.json": "./package.json"
   },
   "bin": { "htmlx": "bin/htmlx.mjs" },
   "files": [
     "bin/htmlx.mjs", "scripts/create.mjs", "scripts/orders.mjs", "scripts/serve-live.mjs",
     "scripts/mcp.mjs", "starters/", "skills/htmlx/SKILL.md", "dist/htmlx.js",
-    "dist/htmlx.min.js", "dist/check.mjs", "AI-GUIDE.md", "GUIDE.md", "llms.txt"
+    "dist/htmlx.min.js", "dist/check.mjs", "dist/mcp-sdk.mjs", "index.d.ts", "node.mjs",
+    "AI-GUIDE.md", "GUIDE.md", "llms.txt"
   ],
   "scripts": {
     "check": "node dist/check.mjs",
@@ -42,15 +49,13 @@
     "node": ">=22.12.0"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "axe-core": "4.14.1",
     "esbuild": "0.28.2",
     "fflate": "0.8.4",
     "parse5": "8.1.1",
     "puppeteer-core": "26.1.0",
-    "typescript": "7.0.2"
-  },
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
-    "zod": "4.6.7"
+    "typescript": "7.0.2",
+    "zod": "^4.6.7"
   }
 }

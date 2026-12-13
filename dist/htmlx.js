@@ -1,4 +1,4 @@
-/*! HTMLX 0.13.0
+/*! HTMLX 0.13.1
 MIT License
 
 Copyright (c) 2026 Ayoub Boughzala
@@ -21,6 +21,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
+if (typeof document !== "undefined" && typeof window !== "undefined" && typeof Element !== "undefined") {
 "use strict";
 (() => {
   // src/attributes.ts
@@ -2641,3 +2642,4 @@ SOFTWARE.
     start();
   }
 })();
+}

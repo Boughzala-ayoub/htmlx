@@ -61,10 +61,10 @@ export async function createProject(mode, target) {
   return { directory: out, files: [...files.keys()], instructions }
 }
 
-export async function createCLI(args) {
+export async function createCLI(args, command = 'node scripts/create.mjs') {
   const [mode, target, ...extra] = args
   if (!target || extra.length || (mode !== 'skill' && !names.includes(mode))) {
-    throw Error('Usage: node scripts/create.mjs inventory|shop|live|skill NEW_DIRECTORY')
+    throw Error('Usage: ' + command + ' inventory|shop|live|skill NEW_DIRECTORY')
   }
   console.log((await createProject(mode, target)).instructions)
 }

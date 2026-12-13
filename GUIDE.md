@@ -253,7 +253,7 @@ Use `x-class="selected: item.active, bulk: item.qty >= 6"` for one or more comma
 
 ## Persistent state
 
-Persistence is optional. Add `x-persist` to the element declaring `x-state` or `x-store`. HTMLX restores saved JSON before binding descendants, then saves the whole declaration when its value changes.
+Add `x-persist` to the element declaring `x-state` or `x-store`. HTMLX uses `localStorage` by default. Use the `session:` prefix for `sessionStorage`. HTMLX restores saved JSON before binding descendants, then saves the whole declaration when its value changes.
 
 | Attribute on `x-store="cart"` | Storage area | Key |
 | --- | --- | --- |
@@ -560,7 +560,19 @@ The script waits for `DOMContentLoaded` if the page is still parsing. State writ
 
 Custom elements inside an `x-for` row can read the row alias with `HTMLX.get(this, "item")` in `connectedCallback()` when the loop declares `item`. If a callback changes the list, HTMLX reconciles each view against the latest values. Guard writes in lifecycle callbacks so they cannot keep triggering themselves. Navigation during `HTMLX.stop()` returns `false`.
 
-The optional `HTMLX` API is available for debugging and integration.
+For JavaScript or TypeScript projects, import the package once in a browser entry point. The import adds types for `window.HTMLX`. Use a type guard before working with an unknown field.
+
+```ts
+import "htmlx-kit"
+import type { HTMLXValue } from "htmlx-kit"
+
+function increment(button: HTMLButtonElement) {
+  const count: HTMLXValue | undefined = window.HTMLX.get(button, "count")
+  if (typeof count === "number") window.HTMLX.set(button, "count", count + 1)
+}
+```
+
+The root import in Node does nothing, so shared modules can load during server rendering. Run code that reads `window` only in the browser. The direct `dist/htmlx.js` and `dist/htmlx.min.js` paths are browser scripts.
 
 - `HTMLX.get(element, path)` returns a value or `undefined` for an unknown path. Objects and arrays are frozen snapshots.
 - `HTMLX.set(element, path, value)` updates a declaration or an existing field. It rejects cycles, undefined, non-finite numbers and other unsupported data.
@@ -588,12 +600,12 @@ An MCP client launches the HTMLX command as a local process. It exchanges messag
 
 | Tool | Example input | Result |
 | --- | --- | --- |
-| `htmlx_docs` | `{"query":"x-watch"}` | Up to three matching guide sections. Send `{}` for the index. |
+| `htmlx_docs` | `{"query":"filter list"}` | Up to three sections for keywords or a directive like `x-watch`. Send `{}` for the index. An unmatched query also returns the index. |
 | `htmlx_starter` | `{"starter":"shop","file":"studio.css"}` | The named starter file and a list of available files. Omit `file` for a fresh index page. |
 | `htmlx_check` | `{"html":"<p x-txt='qty'></p>"}` | A result with `ok`, `total` and the first 100 issues. Each includes a line, column and message. |
 | `htmlx_create` | `{"starter":"inventory","name":"my-stock"}` | The new directory, project files and launch instructions. Requires `--root`. |
 
-For a complete page, send `"page": true` with `htmlx_check`. The tool accepts up to one million characters of markup and never executes scripts, fetches URLs or reads paths from the markup. The CLI can also check files on disk. In a project with the installed package, use `npx --no htmlx check --page --json index.html`.
+For a complete page, send `"page": true` with `htmlx_check`. The tool accepts up to one million characters of markup and never executes scripts, fetches URLs or reads paths from the markup. The CLI can also check files on disk. In a project with the installed package, use `npx --no -- htmlx check --page --json index.html`.
 
 By default, the server has three read-only tools. To enable creation, start it with `mcp --root /path/to/workspace`. Only the person launching the process chooses that existing folder. Requests may create a single new child folder using letters, numbers, underscores or hyphens, starting with a letter or number. The server cannot overwrite a project, run generated code or install packages. Choose `inventory`, `shop` or `live` as the starter. For a live project, run `node server.mjs` in its folder and open the printed URL twice.
 
