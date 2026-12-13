@@ -2,7 +2,7 @@
 
 Build interactive pages with HTML attributes and CSS. One small JavaScript file handles state, form input, and live updates from your server. You can use the built script in a plain HTML page without writing application JavaScript.
 
-[![Watch HTMLX in action. One coffee order moves from the counter to a second screen.](media/cover.png)](media/htmlx.mp4)
+[![Watch HTMLX update a coffee order in two browser windows.](media/cover.png)](media/htmlx.mp4)
 
 [70-second demo (MP4)](media/htmlx.mp4) · [Transcript](media/transcript.md) · [Developer guide](GUIDE.md) · [Browser script](dist/htmlx.min.js)
 
@@ -49,18 +49,17 @@ The [demo server](scripts/orders.mjs) sends an `orders` event after a change. Ea
 
 ## Run the coffee queue
 
-Use Node.js 22.12 or newer. To serve the included files without installing packages, run `node scripts/serve.mjs` from the repository root.
-
-To rebuild the script first, use the two commands shown in the film instead.
+With Node.js 22.12 or newer, run this command from the repository root. It serves the included files without installing packages.
 
 ```sh
-npm ci
-npm start
+node scripts/serve.mjs
 ```
 
 Open the [coffee queue](http://127.0.0.1:4173/coffee.html) in two windows. Click **Mark ready** on Sara's flat white in one window. Watch it appear under **Ready for pickup** in the other. Restarting the server restores the four sample orders.
 
-![Marking Sara's flat white ready moves ticket 41 from the counter to the pickup screen.](media/queue.gif)
+![Ticket 41 leaves Making in the first window and appears under Ready for pickup in the second.](media/queue.gif)
+
+Each window shows the full board. The clip zooms in on one column in each window.
 
 ## Explore the examples
 
@@ -74,7 +73,7 @@ Open the [coffee queue](http://127.0.0.1:4173/coffee.html) in two windows. Click
 | [Simulate a failed save](http://127.0.0.1:4173/member.html) and watch the previous card return | [Postcard club](member.html) | [Optimistic saves](GUIDE.md#optimistic-saves) |
 | [Plan a trip](http://127.0.0.1:4173/trails) and use Back to revisit a trail | [Trail planner](trails.html) | [Routing and shared state](GUIDE.md#routing-and-shared-state) |
 
-The first four examples open directly from disk. Keep the server running for the last three and the [live queue](coffee.html).
+The first four examples open directly from disk. Keep the server running for the last three and the [live queue](http://127.0.0.1:4173/coffee.html).
 
 ## Where it fits
 
@@ -86,4 +85,11 @@ Render user content with `x-text`. Reserve `x-target` for trusted HTML from your
 
 The repository includes the built [readable](dist/htmlx.js) and [minified](dist/htmlx.min.js) scripts. HTMLX 0.11.0 has no runtime package dependencies. The minified script is about 20 KiB with gzip.
 
-After `npm ci`, run `npm test` to check TypeScript, rebuild the scripts, and exercise the served bundle in headless Chrome. Set `CHROME` to the path of a Chromium executable if needed. See [development and benchmarks](GUIDE.md#develop-htmlx) for a tour of the source files and performance tests.
+To rebuild the scripts and start the server, run these commands from the repository root.
+
+```sh
+npm ci
+npm start
+```
+
+Run `npm test` to check TypeScript, rebuild the scripts, and exercise the served bundle in headless Chrome. Set `CHROME` to the path of a Chromium executable if needed. See [development and benchmarks](GUIDE.md#develop-htmlx) for a tour of the source files and performance tests.

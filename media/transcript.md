@@ -1,12 +1,14 @@
 # HTMLX · One tap, two screens
 
-[Video](htmlx.mp4) · [English captions](htmlx.en.vtt) · [Copy the examples](../README.md)
+[Video](htmlx.mp4) · [English captions](captions/english.vtt) · [Copy the examples](../README.md)
+
+The video includes on-screen captions. The separate WebVTT file is available for reuse.
 
 ## 00:00 · At the counter
 
 Sara's flat white is ready. One tap at the counter, and her order appears on the pickup screen.
 
-*The barista clicks **Mark ready** on ticket 41. Sara's order moves from Making to Ready for pickup in a second window.*
+*Two windows show the same board. The video focuses on the Making column in the first and Ready for pickup in the second. The barista clicks **Mark ready** on ticket 41, and Sara's order moves between columns.*
 
 ## 00:06 · HTMLX
 
@@ -36,7 +38,7 @@ Now connect the queue. Point `x-get` at your orders API. Name the result with `x
 
 When the server announces a change, both screens fetch the latest orders. If the stream drops, `x-poll` checks every five seconds until it reconnects.
 
-*Both screens receive an `orders` event from `/api/orders/events`. The code sets `x-poll="5000"` as a fallback.*
+*Both windows receive an `orders` event from `/api/orders/events`. When the connection drops, the lines turn dashed and the status changes to Polling. The code sets `x-poll="5000"` as a fallback.*
 
 ## 00:53 · Offline storage
 
@@ -48,7 +50,7 @@ Local features work offline, too. Search for a print, add it to your basket, and
 
 Try the counter by opening its HTML file. Or start the demo server, open two windows, and make Sara a coffee.
 
-*Open [counter.html](../counter.html) locally, or follow the [demo server instructions](../README.md#run-the-coffee-queue).*
+*Open [counter.html](../counter.html) locally, or run `node scripts/serve.mjs` from the repository root and open the [coffee queue](http://127.0.0.1:4173/coffee.html) in two windows.*
 
 ---
 
