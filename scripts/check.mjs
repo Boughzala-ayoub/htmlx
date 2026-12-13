@@ -1,4 +1,6 @@
 import { readFile } from 'node:fs/promises'
+import { existsSync, realpathSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
 import { parse, parseFragment } from 'parse5'
 import { compile } from '../src/calc.ts'
 import { swaps } from '../src/http.ts'
@@ -14,7 +16,7 @@ const paths = ['x-text', 'x-model', 'x-from', 'x-reset-after', 'x-body', ...acti
 const events = ['click', 'dblclick', 'change', 'input', 'submit']
 
 // Parse source, including inert templates. Never load the document, its scripts or URLs.
-function check(file, source, standalone) {
+export function check(file, source, standalone) {
   const issues = []
   function report(location, message) {
     issues.push({ file, line: location?.startLine ?? 1, column: location?.startCol ?? 1, message })
@@ -299,15 +301,15 @@ function check(file, source, standalone) {
   return issues.sort((a, b) => a.line - b.line || a.column - b.column)
 }
 
-const args = process.argv.slice(2)
-const json = args.includes('--json')
-const files = args.filter(arg => arg !== '--json' && arg !== '--page')
-const issues = []
-let usageError = false
-if (!files.length || files.some(file => file.startsWith('-'))) {
-  console.error('Usage: node dist/check.mjs [--page] [--json] file.html [more.html ...]')
-  process.exitCode = 2
-} else {
+export async function checkCLI(args) {
+  const json = args.includes('--json')
+  const files = args.filter(arg => arg !== '--json' && arg !== '--page')
+  const issues = []
+  let usageError = false
+  if (!files.length || files.some(file => file.startsWith('-'))) {
+    console.error('Usage: node dist/check.mjs [--page] [--json] file.html [more.html ...]')
+    return 2
+  }
   for (const file of files) {
     try {
       for (const issue of check(file, await readFile(file, 'utf8'), args.includes('--page'))) issues.push(issue)
@@ -320,5 +322,9 @@ if (!files.length || files.some(file => file.startsWith('-'))) {
   if (json) console.log(JSON.stringify(issues))
   else if (issues.length) for (const issue of issues) console.error(issue.file + ':' + issue.line + ':' + issue.column + ' ' + issue.message)
   else console.log('HTMLX checked ' + files.length + ' file(s). No issues found.')
-  process.exitCode = usageError ? 2 : issues.length ? 1 : 0
+  return usageError ? 2 : issues.length ? 1 : 0
+}
+
+if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
+  process.exitCode = await checkCLI(process.argv.slice(2))
 }

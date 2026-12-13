@@ -1,8 +1,12 @@
-# Build with HTMLX 0.11.0
+# Build with HTMLX 0.13.0
 
 HTMLX needs one deferred browser script. The starters also load an optional keyboard helper. The [full reference](GUIDE.md) is available offline. Its links to individual demos and source files use the [full checkout](https://github.com/Boughzala-ayoub/htmlx).
 
 ## Choose a starting point
+
+With [the npm package](https://github.com/Boughzala-ayoub/htmlx#install-with-npm) installed, run `npx --no htmlx create shop my-shop` and `npx --no htmlx check --page --json my-shop/index.html`. Use the installed package `htmlx-kit`. The registry name `htmlx` belongs to another project.
+
+If the client exposes HTMLX over MCP, use `htmlx_docs` for syntax, `htmlx_starter` for example files and `htmlx_check` for markup. When the server owner enables `htmlx_create`, it can create a new project under the chosen workspace. See [the MCP reference](GUIDE.md#use-the-mcp-server).
 
 From the repository or exported skill root, use Node 22.12 or newer. Choose one command and a new destination directory. The generator refuses existing directories. It works offline without npm.
 

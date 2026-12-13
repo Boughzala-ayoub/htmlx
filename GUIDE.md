@@ -582,6 +582,23 @@ The optional `HTMLX` API is available for debugging and integration.
 | A deep link works until a refresh | Serve the application HTML at that path. Use root-relative asset URLs. |
 | A component cannot see a page variable | Pass it with `x-bind`, put it in a slot, or use an explicit `store.name` path. |
 
+## Use the MCP server
+
+An MCP client launches the HTMLX command as a local process. It exchanges messages on standard input and output. It opens no network port. [Install the npm package and configure your client](https://github.com/Boughzala-ayoub/htmlx#connect-an-mcp-client). From a source checkout, run `npm ci` and point the client at `node /path/to/htmlx/bin/htmlx.mjs mcp`. The offline skill runs separately without the SDK.
+
+| Tool | Example input | Result |
+| --- | --- | --- |
+| `htmlx_docs` | `{"query":"x-watch"}` | Up to three matching guide sections. Send `{}` for the index. |
+| `htmlx_starter` | `{"starter":"shop","file":"studio.css"}` | The named starter file and a list of available files. Omit `file` for a fresh index page. |
+| `htmlx_check` | `{"html":"<p x-txt='qty'></p>"}` | A result with `ok`, `total` and the first 100 issues. Each includes a line, column and message. |
+| `htmlx_create` | `{"starter":"inventory","name":"my-stock"}` | The new directory, project files and launch instructions. Requires `--root`. |
+
+For a complete page, send `"page": true` with `htmlx_check`. The tool accepts up to one million characters of markup and never executes scripts, fetches URLs or reads paths from the markup. The CLI can also check files on disk. In a project with the installed package, use `npx --no htmlx check --page --json index.html`.
+
+By default, the server has three read-only tools. To enable creation, start it with `mcp --root /path/to/workspace`. Only the person launching the process chooses that existing folder. Requests may create a single new child folder using letters, numbers, underscores or hyphens, starting with a letter or number. The server cannot overwrite a project, run generated code or install packages. Choose `inventory`, `shop` or `live` as the starter. For a live project, run `node server.mjs` in its folder and open the printed URL twice.
+
+Clients that support MCP resources can read `htmlx://docs/ai`, `htmlx://docs/reference`, `htmlx://runtime/htmlx.min.js` and `htmlx://runtime/license`. These files come from the installed version.
+
 ## Develop HTMLX
 
 For a new app, start with the [starter commands](README.md#start-a-project) or the [AI guide](AI-GUIDE.md). Run `node dist/check.mjs page.html` to check a page without installing packages. Add `--json` for file, line, column and message fields. The checker uses the runtime's directive list and calculation grammar. Check the running page for dynamic values, accessibility and server behavior.

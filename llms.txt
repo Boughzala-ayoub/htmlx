@@ -4,6 +4,10 @@
 
 ## Build an app
 
+- [Install HTMLX](https://github.com/Boughzala-ayoub/htmlx#install-with-npm): Install htmlx-kit and run the local htmlx command. The registry package named htmlx is unrelated.
+- [MCP setup](https://github.com/Boughzala-ayoub/htmlx#connect-an-mcp-client): Local documentation, starter files, markup validation and optional project creation.
+- [Versioned browser script](https://cdn.jsdelivr.net/gh/Boughzala-ayoub/htmlx@v0.13.0/dist/htmlx.min.js): Use the matching integrity hash from the README.
+
 - [AI guide](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/AI-GUIDE.md): Start here for working syntax, constraints and verification.
 - [Agent skill](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/skills/htmlx/SKILL.md): Workflow for compatible agents.
 - [Offline skill ZIP](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/dist/htmlx-skill.zip): Extract the htmlx folder for the checker, starters and runtime.

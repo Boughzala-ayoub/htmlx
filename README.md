@@ -4,7 +4,19 @@ Build interactive pages with HTML attributes and CSS. One small JavaScript file 
 
 [![Watch HTMLX update a coffee order in two browser windows.](media/cover.png)](media/htmlx.mp4)
 
-[70-second demo (MP4)](media/htmlx.mp4) · [Transcript](media/transcript.md) · [Build with AI](#build-with-ai) · [Developer guide](GUIDE.md) · [Browser script](dist/htmlx.min.js)
+[70-second demo (MP4)](media/htmlx.mp4) · [Transcript](media/transcript.md) · [CDN](#load-htmlx-from-a-cdn) · [MCP server](#connect-an-mcp-client) · [Developer guide](GUIDE.md)
+
+## Install with npm
+
+Use Node.js 22.12 or newer. Run these commands from a project folder to install the [versioned npm package](https://github.com/Boughzala-ayoub/htmlx/releases/tag/v0.13.0), create a stock tracker and check its markup.
+
+```sh
+npm install https://github.com/Boughzala-ayoub/htmlx/releases/download/v0.13.0/htmlx-kit-0.13.0.tgz
+npx --no htmlx create inventory my-stock
+npx --no htmlx check --page my-stock/index.html
+```
+
+Open `my-stock/index.html`. The package is called `htmlx-kit` and installs the local `htmlx` command. The package named `htmlx` on npm belongs to a different project. For a browser bundle, use `import "htmlx-kit"` in a browser entry point. For a plain HTML file, [use the CDN](#load-htmlx-from-a-cdn) or copy [the browser script](dist/htmlx.min.js).
 
 ## Build with AI
 
@@ -42,6 +54,23 @@ node scripts/create.mjs skill ../my-skills/htmlx
 ```
 
 Copy the whole `htmlx` folder into your assistant's skills directory, then ask it to use HTMLX. The folder includes the guide, starter generator, runtime and checker. Agents working on the framework itself can follow [AGENTS.md](AGENTS.md).
+
+### Connect an MCP client
+
+After [installing the package](#install-with-npm), point a client that supports local stdio servers at the installed CLI. Replace the example path with an absolute path on your computer. Windows paths can use forward slashes such as `C:/projects/shop/node_modules/htmlx-kit/bin/htmlx.mjs`.
+
+```json
+{
+  "mcpServers": {
+    "htmlx": {
+      "command": "node",
+      "args": ["/absolute/path/to/node_modules/htmlx-kit/bin/htmlx.mjs", "mcp"]
+    }
+  }
+}
+```
+
+The default server reads the bundled documentation and examples and checks HTML supplied by the client. To let it create new projects, append `"--root", "/absolute/path/to/workspace"` to `args`. Choose an existing directory. The server refuses to replace files or folders. [MCP tools and examples](GUIDE.md#use-the-mcp-server)
 
 ## Try it without installing anything
 
@@ -84,6 +113,18 @@ That same pattern works for a list of orders. The server returns JSON, `x-as` gi
 
 The [demo server](scripts/orders.mjs) sends an `orders` event after a change. Each visible page fetches the latest list. If the stream drops, the page checks every five seconds until it reconnects.
 
+## Load HTMLX from a CDN
+
+Paste this tag into the head of a page. The version and integrity hash go together. Update both when upgrading.
+
+```html
+<script defer src="https://cdn.jsdelivr.net/gh/Boughzala-ayoub/htmlx@v0.13.0/dist/htmlx.min.js"
+        integrity="sha384-xPGLei4yMrloEdKr0CzSvnRYF1TgTmikkk1QnCrS8YN29u5WYlOaaE4F7yj4SZr9"
+        crossorigin="anonymous"></script>
+```
+
+For offline use, keep a local copy instead. The bundled demos serve their own script.
+
 ## Run the coffee queue
 
 With Node.js 22.12 or newer, run this command from the repository root. It serves the included files without installing packages.
@@ -120,7 +161,7 @@ Render user content with `x-text`. Reserve `x-target` for trusted HTML from your
 
 ## Work on the runtime
 
-The repository includes the built [readable](dist/htmlx.js) and [minified](dist/htmlx.min.js) scripts. HTMLX 0.11.0 has no runtime package dependencies. The minified script is about 20 KiB with gzip.
+The repository includes the built [readable](dist/htmlx.js) and [minified](dist/htmlx.min.js) scripts. The HTMLX 0.13.0 browser runtime has no package dependencies and is about 20 KiB with gzip. The npm package also installs the MCP SDK and Zod for the local server.
 
 To rebuild the scripts and start the server, run these commands from the repository root.
 

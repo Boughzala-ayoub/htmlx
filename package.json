@@ -1,13 +1,38 @@
 {
-  "name": "htmlx",
-  "version": "0.11.0",
-  "private": true,
+  "name": "htmlx-kit",
+  "version": "0.13.0",
+  "author": "Ayoub Boughzala",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Boughzala-ayoub/htmlx.git"
+  },
+  "homepage": "https://github.com/Boughzala-ayoub/htmlx#readme",
+  "bugs": "https://github.com/Boughzala-ayoub/htmlx/issues",
+  "keywords": ["htmlx", "html", "reactive", "declarative", "mcp", "agent-skills"],
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
   "license": "MIT",
   "type": "module",
-  "description": "Reactive HTML with components, routing, persistent state, optimistic saves and live updates through server-sent events or polling.",
+  "description": "Reactive HTML attributes, browser runtime, starter generator, markup checker and a local MCP server.",
+  "browser": "./dist/htmlx.min.js",
+  "main": "./dist/htmlx.min.js",
+  "jsdelivr": "./dist/htmlx.min.js",
+  "unpkg": "./dist/htmlx.min.js",
+  "exports": {
+    ".": "./dist/htmlx.min.js",
+    "./dist/htmlx.min.js": "./dist/htmlx.min.js",
+    "./dist/htmlx.js": "./dist/htmlx.js",
+    "./package.json": "./package.json"
+  },
+  "bin": { "htmlx": "bin/htmlx.mjs" },
+  "files": [
+    "bin/htmlx.mjs", "scripts/create.mjs", "scripts/orders.mjs", "scripts/serve-live.mjs",
+    "scripts/mcp.mjs", "starters/", "skills/htmlx/SKILL.md", "dist/htmlx.js",
+    "dist/htmlx.min.js", "dist/check.mjs", "AI-GUIDE.md", "GUIDE.md", "llms.txt"
+  ],
   "scripts": {
     "check": "node dist/check.mjs",
     "create": "node scripts/create.mjs",
+    "mcp": "node bin/htmlx.mjs mcp",
     "build": "tsc --noEmit && node scripts/build.mjs",
     "start": "npm run build && node scripts/serve.mjs",
     "test": "npm run build && node --test --test-concurrency=2 tests/*.test.mjs",
@@ -23,5 +48,9 @@
     "parse5": "8.1.1",
     "puppeteer-core": "26.1.0",
     "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
   }
 }

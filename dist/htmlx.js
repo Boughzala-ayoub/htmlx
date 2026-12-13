@@ -1,4 +1,4 @@
-/*! HTMLX 0.11.0
+/*! HTMLX 0.13.0
 MIT License
 
 Copyright (c) 2026 Ayoub Boughzala
