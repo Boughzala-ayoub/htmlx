@@ -321,7 +321,7 @@ test('the trail planner keeps a named trip across routes and serves direct URLs 
 })
 
 test('the routing guide runs as written, including Back and the wildcard recovery link', async () => {
-  const guide = await readFile(new URL('../README.md', import.meta.url), 'utf8')
+  const guide = await readFile(new URL('../GUIDE.md', import.meta.url), 'utf8')
   const [, sample] = guide.match(/## Routing and shared state[\s\S]*?```html\r?\n([\s\S]*?)```/)
   await fixture(sample, '/guide')
   await click('a[href="/guide/Kyoto"]')

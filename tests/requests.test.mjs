@@ -348,9 +348,9 @@ test('record queue demo searches JSON, handles failures and updates live HTML at
   assert.deepEqual(await titles('#queue'), [])
 })
 
-test('the README request sample works with the demo API', async () => {
-  const readme = await readFile('README.md', 'utf8')
-  const sample = readme.match(/## Requests[\s\S]*?```html\r?\n([\s\S]*?)```/)[1]
+test('the guide request sample works with the demo API', async () => {
+  const manual = await readFile('GUIDE.md', 'utf8')
+  const sample = manual.match(/## Requests[\s\S]*?```html\r?\n([\s\S]*?)```/)[1]
   await fixture(sample)
   await phase('section', 'success')
   await page.type('input', 'Echo')
@@ -902,9 +902,9 @@ test('the member card checks handles, previews saves and rolls back without losi
   await viewport('error')
 })
 
-test('README watched filters, handle lookup and optimistic form run as written', async () => {
-  const readme = await readFile('README.md','utf8')
-  const section = readme.split('## Watch state changes')[1].split('## Routing and shared state')[0]
+test('guide watched filters, handle lookup and optimistic form run as written', async () => {
+  const manual = await readFile('GUIDE.md','utf8')
+  const section = manual.split('## Watch state changes')[1].split('## Routing and shared state')[0]
   const [filters, handle, form] = [...section.matchAll(/```html\r?\n([\s\S]*?)```/g)].map(match=>match[1])
   await fixture(filters)
   assert.equal(await textAt('output'),'3')

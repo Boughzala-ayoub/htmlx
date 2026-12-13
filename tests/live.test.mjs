@@ -331,9 +331,23 @@ test('cancelling a stream survives an ancestor rebind and a fresh mount starts n
   assert.equal(connections,2)
 })
 
-test('the live README example works with the order server and its pause controls', async () => {
-  const readme = await readFile(new URL('../README.md',import.meta.url),'utf8')
-  const [,snippet] = readme.match(/## Live updates[\s\S]*?```html\r?\n([\s\S]*?)```/)
+test('the README order list renders the initial snapshot and follows server changes', async () => {
+  const readme = await readFile('README.md','utf8')
+  const [, orders] = [...readme.matchAll(/```html\r?\n([\s\S]*?)```/g)]
+  await fixture(orders[1])
+  await live('section','live')
+  await content('section strong','Flat white')
+  assert.equal(await page.$$eval('section p',rows=>rows.length),4)
+  const res = await fetch(base+'/api/orders',{method:'POST',headers:{'X-HTMLX-Request':'true'},
+    body:new URLSearchParams({customer:'Aya',drink:'Espresso'})})
+  assert.equal(res.status,204)
+  await content('section p:last-of-type span','Aya')
+  await content('section p:last-of-type strong','Espresso')
+})
+
+test('the live guide example works with the order server and its pause controls', async () => {
+  const manual = await readFile(new URL('../GUIDE.md',import.meta.url),'utf8')
+  const [,snippet] = manual.match(/## Live updates[\s\S]*?```html\r?\n([\s\S]*?)```/)
   await fixture(snippet)
   await content('section p','Flat white')
   await click('[x-cancel]')

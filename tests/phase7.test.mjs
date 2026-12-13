@@ -226,8 +226,8 @@ test('unavailable storage warns once and leaves the form usable', async () => {
 })
 
 test('the calculation guide reacts to numeric input, reload and reset exactly as documented', async () => {
-  const readme = await readFile('README.md', 'utf8')
-  const [, sample] = readme.match(/## Calculations[\s\S]*?```html\r?\n([\s\S]*?)```/)
+  const manual = await readFile('GUIDE.md', 'utf8')
+  const [, sample] = manual.match(/## Calculations[\s\S]*?```html\r?\n([\s\S]*?)```/)
   await fixture(sample)
   assert.deepEqual(await text('output'), ['25.00'])
   await page.$eval('input', el => el.select())

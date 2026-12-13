@@ -255,9 +255,9 @@ test('postcard demo shares a prop, keeps flips private and handles choices at ev
   assert.deepEqual(await text('div > b'), ['Kyoto'])
 })
 
-test('README example runs unmodified and each note toggles independently', async () => {
-  const readme = await readFile('README.md', 'utf8')
-  const [, sample] = readme.match(/## Components[\s\S]*?```html\r?\n([\s\S]*?)```/)
+test('guide example runs unmodified and each note toggles independently', async () => {
+  const manual = await readFile('GUIDE.md', 'utf8')
+  const [, sample] = manual.match(/## Components[\s\S]*?```html\r?\n([\s\S]*?)```/)
   await fixture(sample)
   assert.deepEqual(await text('h2'), ['Kyoto','Lofoten'])
   assert.deepEqual(await text('slot[name]'), ['Postcard','Norway'])

@@ -757,9 +757,26 @@ test('a fresh array resets unkeyed row defaults without changing keyed reconcili
   assert.deepEqual(result, [true, 'After', true])
 })
 
+test('the README counter starts at one and a copied section has its own state', async () => {
+  const readme = await readFile('README.md','utf8')
+  const [, sample] = readme.match(/```html\r?\n([\s\S]*?)```/)
+  const section = sample.match(/<section[\s\S]*?<\/section>/)[0]
+  await page.setRequestInterception(true)
+  page.on('request', request => {
+    if (request.url() === url + '/dist/cups.html') {
+      void request.respond({ contentType: 'text/html', body: sample.replace(section,section + section) })
+    } else void request.continue()
+  })
+  // Serve the example beside the built file exactly as the README describes.
+  await page.goto(url + '/dist/cups.html')
+  await page.click('button')
+  await page.click('button')
+  assert.deepEqual(await displays(),['3','1'])
+})
+
 test('documented HTML samples run with only the standalone script', async () => {
-  const readme = await readFile('README.md', 'utf8')
-  const [example, guest, tasks] = Array.from(readme.matchAll(/```html\r?\n([\s\S]*?)```/g), match => match[1])
+  const manual = await readFile('GUIDE.md', 'utf8')
+  const [example, guest, tasks] = Array.from(manual.matchAll(/```html\r?\n([\s\S]*?)```/g), match => match[1])
   await page.goto('about:blank')
   await page.setContent(example.replace('<script src="htmlx.min.js" defer></script>', ''))
   await page.addScriptTag({ path: 'dist/htmlx.min.js' })
@@ -906,8 +923,8 @@ test('v0.6: validation checks an associated form for actions and respects explic
 })
 
 test('v0.6: the form validation guide uses native feedback and submits with Enter', async () => {
-  const readme = await readFile('README.md', 'utf8')
-  const [, sample] = readme.match(/## Form validation[\s\S]*?```html\r?\n([\s\S]*?)```/)
+  const manual = await readFile('GUIDE.md', 'utf8')
+  const [, sample] = manual.match(/## Form validation[\s\S]*?```html\r?\n([\s\S]*?)```/)
   await fixture(sample)
   await page.type('input','alice')
   await page.click('[x-validate]')

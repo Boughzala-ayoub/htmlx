@@ -206,7 +206,7 @@ test('replacing sort rules, removing the anchor and restarting dispose all liste
 })
 
 test('the guide works as written with a live count, sort, query and reset', async () => {
-  const guide = await readFile('README.md','utf8')
+  const guide = await readFile('GUIDE.md','utf8')
   const [, example] = guide.match(/### Search, filter and sort[\s\S]*?```html\r?\n([\s\S]*?)```/)
   await fixture(example)
   await page.select('[x-model="filters.sort"]','price')

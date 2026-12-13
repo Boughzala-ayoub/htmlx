@@ -397,8 +397,8 @@ test('the print shop keeps images, links, formatted totals and disabled state in
 })
 
 test('the formatting guide renders the image, calculator and disabled button without extra code', async () => {
-  const readme = await readFile('README.md','utf8')
-  const [, example] = readme.match(/## Formatting[\s\S]*?```html\r?\n([\s\S]*?)```/)
+  const manual = await readFile('GUIDE.md','utf8')
+  const [, example] = manual.match(/## Formatting[\s\S]*?```html\r?\n([\s\S]*?)```/)
   await fixture(example)
   await page.$eval('img', image => image.decode())
   assert.deepEqual(await attrs('img','src','alt'), ['prints/sidi.svg','Sidi Bou Saïd'])
