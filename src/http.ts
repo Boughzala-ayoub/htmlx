@@ -1,7 +1,7 @@
 import { attr, pathPattern, type Resolve } from './attributes'
 import { read, type Value } from './state'
 
-const swaps = ['innerHTML', 'outerHTML', 'beforebegin', 'afterbegin', 'beforeend', 'afterend', 'delete', 'none']
+export const swaps = ['innerHTML', 'outerHTML', 'beforebegin', 'afterbegin', 'beforeend', 'afterend', 'delete', 'none']
 
 export function swapMode(el: Element) {
   const mode = attr(el, 'x-swap') ?? 'innerHTML'

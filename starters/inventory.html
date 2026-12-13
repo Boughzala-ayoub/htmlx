@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stockroom | Inkroom</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="studio.css">
+  <script src="../dist/htmlx.min.js" defer></script>
+  <script src="focus.js" defer></script>
+</head>
+<body>
+  <main tabindex="-1" x-state="items" x-persist="inkroom-stock-v1" x-calc="sum(items, qty)" x-as="units" x-value='[
+    {"name":"Cobalt notebook","qty":12},
+    {"name":"Apricot notebook","qty":2},
+    {"name":"Juniper notebook","qty":8},
+    {"name":"Brass page clips","qty":0}
+  ]'>
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true"></span>Inkroom</div>
+      <span x-show="units != null"><b x-text="items.length"></b> products · <b x-text="units"></b> units</span>
+    </header>
+    <h1>Stockroom</h1>
+    <div x-show="units == null" hidden role="alert">
+      The saved counts are invalid. Restoring the sample products discards your saved changes.
+      <button type="button" x-reset="items">Restore sample products</button>
+    </div>
+    <p>Counts stay in this browser. Two units or fewer means low stock.</p>
+    <div class="workspace">
+      <form class="sheet" x-state="draft" x-value='{"name":"","qty":1}' x-on="submit"
+            x-append="items" x-from="draft" x-reset-after="draft">
+        <h2>Add a product</h2>
+        <label>Product name
+          <input x-model="draft.name" required maxlength="64" pattern=".*\S.*" title="Enter a product name">
+        </label>
+        <label>Units on hand
+          <input type="number" x-model="draft.qty" required min="0" max="9999" step="1">
+        </label>
+        <button>Add product</button>
+      </form>
+      <section x-state="search" x-value="" aria-label="Inventory" tabindex="-1">
+        <div x-state="hits">
+          <label>Find a product <input type="search" x-model="search"></label>
+          <p role="status">Showing <b x-text="hits"></b> of <b x-text="items.length"></b></p>
+          <p x-show="!items.length" hidden>Stockroom empty. Add your first product.</p>
+          <div x-show="items.length"><p x-show="!hits" hidden>No matches. Try another search.</p></div>
+          <ul class="rows">
+            <li x-for="item in items" x-filter="name" x-query="search" x-count="hits" tabindex="-1">
+              <div class="item">
+                <strong x-text="item.name"></strong>
+                <span class="low" x-show="item.qty <= 2">Low stock</span>
+              </div>
+              <div class="stepper">
+                <span class="sr" role="status" aria-atomic="true">
+                  <span x-text="item.name"></span>, <span x-text="item.qty"></span> units
+                  <span x-show="item.qty <= 2">Low stock</span>
+                </span>
+                <button type="button" x-decrement="item.qty" x-disabled="item.qty <= 0">
+                  <span aria-hidden="true">−</span><span class="sr">Subtract one <span x-text="item.name"></span></span>
+                </button>
+                <span x-text="item.qty"></span>
+                <button type="button" x-increment="item.qty" x-disabled="item.qty >= 9999">
+                  <span aria-hidden="true">+</span><span class="sr">Add one <span x-text="item.name"></span></span>
+                </button>
+              </div>
+              <button class="remove" type="button" x-remove="item">Remove<span class="sr"> <span x-text="item.name"></span></span></button>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to manage stock.</noscript>
+  </main>
+</body>
+</html>

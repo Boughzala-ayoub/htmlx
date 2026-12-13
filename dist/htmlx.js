@@ -1,3 +1,26 @@
+/*! HTMLX 0.11.0
+MIT License
+
+Copyright (c) 2026 Ayoub Boughzala
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
 "use strict";
 (() => {
   // src/attributes.ts
@@ -61,6 +84,14 @@
   var namePattern = /^[a-zA-Z_][\w-]*$/;
   var pathPattern = /^[a-zA-Z_][\w-]*(?:\.[a-zA-Z_][\w-]*)*$/;
   var customEvent = /^htmlx:[a-zA-Z_][\w-]*$/;
+  var flags = [
+    ["disabled", "button,input,select,textarea,fieldset,option,optgroup"],
+    ["required", "input,select,textarea"],
+    ["readonly", "input,textarea"]
+  ];
+  function bindable(name) {
+    return /^(?:alt|title|placeholder|datetime|width|height|min|max|step|minlength|maxlength|(?:aria|data)-[a-z][a-z0-9_-]*)$/.test(name) && !["data-request", "data-live", "aria-busy", "aria-current"].includes(name);
+  }
   function attr(el, name) {
     return Element.prototype.getAttribute.call(el, name);
   }
@@ -130,12 +161,6 @@
 
   // src/dom.ts
   var dom = Element.prototype;
-  var plain = /^(?:alt|title|placeholder|datetime|width|height|min|max|step|minlength|maxlength|(?:aria|data)-[a-z][a-z0-9_-]*)$/;
-  var flags = [
-    ["disabled", "button,input,select,textarea,fieldset,option,optgroup"],
-    ["required", "input,select,textarea"],
-    ["readonly", "input,textarea"]
-  ];
   function scalar(value) {
     return value == null || typeof value === "object" ? null : String(value);
   }
@@ -257,7 +282,7 @@
     for (const pair of attr(el, "x-attr")?.split(",") ?? []) {
       const [key, path, extra] = pair.split(":").map((s) => s.trim());
       const name = key?.toLowerCase();
-      if (!name || !plain.test(name) || ["data-request", "data-live", "aria-busy", "aria-current"].includes(name) || seen.has(name) || !path || extra !== void 0) {
+      if (!name || !bindable(name) || seen.has(name) || !path || extra !== void 0) {
         warn(el, "Unsupported or duplicate attribute in x-attr: " + pair);
         continue;
       }

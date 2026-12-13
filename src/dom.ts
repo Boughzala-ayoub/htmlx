@@ -1,13 +1,7 @@
-import { attr, condition, pathPattern, warn, type Cleanup, type Resolve } from './attributes'
+import { attr, bindable, condition, flags, pathPattern, warn, type Cleanup, type Resolve } from './attributes'
 import type { Ref, Value } from './state'
 
 const dom = Element.prototype
-const plain = /^(?:alt|title|placeholder|datetime|width|height|min|max|step|minlength|maxlength|(?:aria|data)-[a-z][a-z0-9_-]*)$/
-const flags = [
-  ['disabled', 'button,input,select,textarea,fieldset,option,optgroup'],
-  ['required', 'input,select,textarea'],
-  ['readonly', 'input,textarea'],
-] as const
 
 function scalar(value: Value | undefined) {
   return value == null || typeof value === 'object' ? null : String(value)
@@ -144,7 +138,7 @@ export function bindAttributes(el: Element, resolve: Resolve, cleanup: Cleanup) 
   for (const pair of attr(el, 'x-attr')?.split(',') ?? []) {
     const [key, path, extra] = pair.split(':').map(s => s.trim())
     const name = key?.toLowerCase()
-    if (!name || !plain.test(name) || ['data-request','data-live','aria-busy','aria-current'].includes(name) ||
+    if (!name || !bindable(name) ||
         seen.has(name) || !path || extra !== undefined) {
       warn(el, 'Unsupported or duplicate attribute in x-attr: ' + pair)
       continue

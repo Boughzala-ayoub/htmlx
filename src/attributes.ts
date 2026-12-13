@@ -1,6 +1,6 @@
 import type { Ref } from './state'
 
-const actions = ['x-increment', 'x-decrement', 'x-reset', 'x-toggle', 'x-set', 'x-append', 'x-remove', 'x-emit'] as const
+export const actions = ['x-increment', 'x-decrement', 'x-reset', 'x-toggle', 'x-set', 'x-append', 'x-remove', 'x-emit'] as const
 export const methods = ['x-get', 'x-post', 'x-put', 'x-patch', 'x-delete'] as const
 export const feedback = ['x-loading', 'x-error', 'x-empty', 'x-success'] as const
 export const liveAttributes = ['x-sse', 'x-sse-event', 'x-poll']
@@ -17,6 +17,16 @@ export const selector = [...attributes.map(attr => '[' + attr + ']'), 'slot'].jo
 export const namePattern = /^[a-zA-Z_][\w-]*$/
 export const pathPattern = /^[a-zA-Z_][\w-]*(?:\.[a-zA-Z_][\w-]*)*$/
 export const customEvent = /^htmlx:[a-zA-Z_][\w-]*$/
+export const flags = [
+  ['disabled', 'button,input,select,textarea,fieldset,option,optgroup'],
+  ['required', 'input,select,textarea'],
+  ['readonly', 'input,textarea'],
+] as const
+
+export function bindable(name: string) {
+  return /^(?:alt|title|placeholder|datetime|width|height|min|max|step|minlength|maxlength|(?:aria|data)-[a-z][a-z0-9_-]*)$/.test(name)
+    && !['data-request','data-live','aria-busy','aria-current'].includes(name)
+}
 
 // Named form controls can hide methods on their owning form.
 export function attr(el: Element, name: string) {

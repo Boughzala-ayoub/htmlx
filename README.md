@@ -4,7 +4,44 @@ Build interactive pages with HTML attributes and CSS. One small JavaScript file 
 
 [![Watch HTMLX update a coffee order in two browser windows.](media/cover.png)](media/htmlx.mp4)
 
-[70-second demo (MP4)](media/htmlx.mp4) · [Transcript](media/transcript.md) · [Developer guide](GUIDE.md) · [Browser script](dist/htmlx.min.js)
+[70-second demo (MP4)](media/htmlx.mp4) · [Transcript](media/transcript.md) · [Build with AI](#build-with-ai) · [Developer guide](GUIDE.md) · [Browser script](dist/htmlx.min.js)
+
+## Build with AI
+
+Give a coding assistant with repository access a task like this one.
+
+> Use https://github.com/Boughzala-ayoub/htmlx and read AI-GUIDE.md. Build a stock tracker for my stationery shop. Let me search by name and flag products with two units or fewer. Save edits in this browser. Test keyboard access, phone layout and reload, then tell me how to open it.
+
+You can also attach the [AI guide](AI-GUIDE.md) and [browser script](dist/htmlx.min.js) to a chat. The [agent index](llms.txt) links to plain-text sources.
+
+### Start a project
+
+From a copy of this repository, use Node.js 22.12 or newer. These commands work offline without installing packages. Pick a new directory so the generator can keep existing files intact.
+
+```sh
+node scripts/create.mjs inventory ../my-stock
+node dist/check.mjs --page ../my-stock/index.html
+```
+
+Open `../my-stock/index.html`. Edit the HTML and CSS there. Each starter includes a small [keyboard focus helper](starters/focus.js) for controls that disappear or become disabled. The checker reports common directive and scope mistakes with line numbers. Add `--json` for machine-readable results. Test the running page too.
+
+| Starter | What you get | How to run the exported project |
+| --- | --- | --- |
+| [inventory](starters/inventory.html) | Add, find, count and remove products | Open `index.html` |
+| [shop](starters/shop.html) | A local basket with prices and totals | Open `index.html` |
+| [live](starters/live.html) | A shared order board and sample API | Run `node server.mjs` in the new folder and open the printed URL twice |
+
+Substitute `shop` or `live` for `inventory` in the command. The first two use browser storage when available. The live server forgets orders when it restarts.
+
+### Install the skill
+
+[Download the HTMLX skill (ZIP)](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/dist/htmlx-skill.zip) and extract it. You can also export the [same skill](skills/htmlx/SKILL.md) from the repository into a new folder named `htmlx`.
+
+```sh
+node scripts/create.mjs skill ../my-skills/htmlx
+```
+
+Copy the whole `htmlx` folder into your assistant's skills directory, then ask it to use HTMLX. The folder includes the guide, starter generator, runtime and checker. Agents working on the framework itself can follow [AGENTS.md](AGENTS.md).
 
 ## Try it without installing anything
 
@@ -93,3 +130,7 @@ npm start
 ```
 
 Run `npm test` to check TypeScript, rebuild the scripts, and exercise the served bundle in headless Chrome. Set `CHROME` to the path of a Chromium executable if needed. See [development and benchmarks](GUIDE.md#develop-htmlx) for a tour of the source files and performance tests.
+
+## License
+
+The [MIT license](LICENSE) covers the HTMLX code, starters and documentation. Keep the copyright and license notice with copies. The [promotional media](media/README.md) is excluded. The checker includes its third-party notices. Generated projects put the HTMLX notice in `LICENSE-htmlx.txt` so you can choose your own license for your app.

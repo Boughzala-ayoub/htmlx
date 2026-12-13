@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { readFile } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { after, afterEach, before, beforeEach, test } from 'node:test'
 import puppeteer from 'puppeteer-core'
 import { serve } from '../scripts/serve.mjs'
 
 let server, base, browser, page, warnings, errors, calls, hold
 before(async () => {
+  if (process.env.HTMLX_SHOTS) await mkdir('responsive-shots', { recursive: true })
   server = serve(0, async (req, res, url) => {
     calls.push(url.pathname)
     if (url.pathname === '/api/slow') await hold.promise

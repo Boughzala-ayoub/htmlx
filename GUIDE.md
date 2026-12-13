@@ -584,6 +584,8 @@ The optional `HTMLX` API is available for debugging and integration.
 
 ## Develop HTMLX
 
+For a new app, start with the [starter commands](README.md#start-a-project) or the [AI guide](AI-GUIDE.md). Run `node dist/check.mjs page.html` to check a page without installing packages. Add `--json` for file, line, column and message fields. The checker uses the runtime's directive list and calculation grammar. Check the running page for dynamic values, accessibility and server behavior.
+
 Use Node.js 22.12 or newer and a local Chrome installation. To use a different Chromium executable, set the `CHROME` environment variable to its path.
 
 ```sh
@@ -599,6 +601,8 @@ npm start
 Start with [document lifecycle](src/htmlx.ts) to see how HTMLX connects [attributes](src/attributes.ts) to [state](src/state.ts), [persistence](src/persist.ts), [calculations](src/calc.ts), [formatting](src/format.ts), [HTML attributes](src/dom.ts) and [bindings](src/bindings.ts). Separate modules handle [lists and conditions](src/blocks.ts), [filtering and sorting](src/lists.ts), [components and slots](src/components.ts), [routing and history](src/router.ts), [requests](src/requests.ts), [HTTP responses](src/http.ts), [watches](src/watch.ts), and [live updates](src/live.ts).
 
 ### Measure performance
+
+To inspect the examples at different screen widths, set `HTMLX_SHOTS=1` in your environment before running `npm test`. Chrome saves screenshots in `responsive-shots/`.
 
 Run `npm run bench` to rebuild and measure the minified file. To compare two builds, save the older bundle outside `dist` before rebuilding, then pass both paths.
 

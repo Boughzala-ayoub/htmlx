@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper shop | Inkroom</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="studio.css">
+  <script src="../dist/htmlx.min.js" defer></script>
+  <script src="focus.js" defer></script>
+</head>
+<body>
+  <main tabindex="-1" x-state="books" x-persist="inkroom-basket-v1" x-calc="sum(books, qty)" x-as="quantity" x-value='[
+    {"id":"blue","name":"Cobalt","paper":"Ruled","cents":1250,"qty":0},
+    {"id":"orange","name":"Apricot","paper":"Blank","cents":1400,"qty":0},
+    {"id":"green","name":"Juniper","paper":"Dot grid","cents":1650,"qty":0}
+  ]'>
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true"></span>Inkroom</div>
+      <a href="#basket" x-show="quantity != null">Basket (<span x-text="quantity"></span>)</a>
+    </header>
+    <h1>Paper shop</h1>
+    <div x-show="quantity == null" hidden role="alert">
+      The saved quantities are invalid. Restoring the shop clears your saved basket.
+      <button type="button" x-reset="books">Restore sample shop</button>
+    </div>
+    <p>Pocket notebooks with 96 stitched pages. Choose up to ten of each cover.</p>
+    <div class="shelf">
+      <article x-for="book in books" x-key="book.id" tabindex="-1">
+        <div class="cover" x-attr="data-ink: book.id" aria-hidden="true">
+          <svg viewBox="0 0 144 192" fill="currentColor">
+            <path d="M12 0H137Q144 0 144 7V185Q144 192 137 192H12Z"/>
+            <rect width="12" height="192" rx="3"/>
+            <path d="M10 1V191" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 3"/>
+            <g fill="none" stroke="var(--paper)" stroke-width="8">
+              <circle cx="77" cy="82" r="42"/><circle cx="77" cy="100" r="42"/><circle cx="77" cy="118" r="42"/>
+            </g>
+          </svg>
+        </div>
+        <h2 x-text="book.name"></h2>
+        <p><span x-text="book.paper"></span> · <span x-calc="book.cents / 100" x-format="currency" x-currency="USD"></span></p>
+        <div class="stepper">
+          <span class="sr" role="status" aria-atomic="true">
+            <span x-text="book.name"></span>, <span x-text="book.qty"></span> in basket
+          </span>
+          <button type="button" x-decrement="book.qty" x-disabled="book.qty <= 0">
+            <span aria-hidden="true">−</span><span class="sr">Remove one <span x-text="book.name"></span></span>
+          </button>
+          <span x-text="book.qty"></span>
+          <button type="button" x-increment="book.qty" x-disabled="book.qty >= 10">
+            <span aria-hidden="true">+</span><span class="sr">Add one <span x-text="book.name"></span></span>
+          </button>
+        </div>
+      </article>
+    </div>
+    <section id="basket" aria-labelledby="basket-title" tabindex="-1" x-show="quantity != null">
+      <h2 id="basket-title">Basket</h2>
+      <div role="status" aria-atomic="true">
+        <span x-show="!quantity">Your basket is empty.</span>
+        <span x-show="quantity" hidden><span x-text="quantity"></span> in basket · Total
+          <b x-calc="sum(books, cents * qty) / 100" x-format="currency" x-currency="USD"></b>
+        </span>
+      </div>
+      <button type="button" x-reset="books" x-disabled="!quantity">Clear basket</button>
+    </section>
+    <p>This sample basket stays in your browser. It takes no payments.</p>
+    <noscript>Enable JavaScript to use the basket.</noscript>
+  </main>
+</body>
+</html>

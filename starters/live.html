@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order board | Daybreak Coffee</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="studio.css">
+  <script src="../dist/htmlx.min.js" defer></script>
+  <script src="focus.js" defer></script>
+</head>
+<body class="cafe">
+  <main x-get="/api/orders" x-as="orders" x-sse="/api/orders/events" x-sse-event="orders" x-poll="5000">
+    <header>
+      <div class="brand"><span class="sun" aria-hidden="true"></span>Daybreak Coffee</div>
+      <a href="" target="_blank" rel="noopener">Open second board<span class="sr"> in a new tab</span></a>
+    </header>
+    <h1>Order board</h1>
+    <p>Both boards share the queue. Restarting the demo server restores the sample orders.</p>
+    <div class="workspace">
+      <form class="sheet" aria-labelledby="new-order" tabindex="-1" x-post="/api/orders" x-state="customer" x-value="" x-as="customer" x-optimistic='""'>
+        <h2 id="new-order">New order</h2>
+        <label>Customer
+          <input name="customer" x-model="customer" maxlength="22" autocomplete="off" required pattern=".*\S.*" title="Enter a customer name">
+        </label>
+        <label>Drink
+          <select name="drink">
+            <option>Flat white</option><option>Iced latte</option><option>Matcha</option><option>Espresso</option>
+          </select>
+        </label>
+        <button x-disabled="orders.length >= 24">Add order</button>
+        <div role="status">
+          <span x-error hidden>Order failed. Check the name and try again.</span>
+          <span x-success hidden>Order added.</span>
+          <span x-show="orders.length >= 24" hidden>Queue full. Clear a collected drink first.</span>
+        </div>
+      </form>
+      <section aria-label="Drink tickets" tabindex="-1">
+        <div class="tools">
+          <h2 aria-live="polite" aria-atomic="true"><span x-text="orders.length"></span> in queue</h2>
+          <button class="plain" type="button" x-reload>Refresh</button>
+        </div>
+        <div class="connection" role="status">
+          <span class="live">Live updates on</span><span class="connecting">Connecting…</span>
+          <span class="polling">Checking every 5 seconds</span><span class="paused">Updates paused</span>
+        </div>
+        <div role="alert"><p x-error hidden>Couldn’t refresh orders. Check the server and try Refresh.</p></div>
+        <div role="status"><p x-empty hidden>No drinks in the queue.</p></div>
+        <ul class="rows">
+          <li x-for="ticket in orders" x-key="ticket.id" tabindex="-1">
+            <div class="item">
+              <strong>#<span x-text="ticket.id"></span> · <span x-text="ticket.customer"></span></strong>
+              <span x-text="ticket.drink"></span>
+            </div>
+            <span class="ready" x-show="ticket.ready" hidden>Ready</span>
+            <div class="ticket">
+              <button type="button" x-show="!ticket.ready" x-patch="/api/orders/{ticket.id}">
+                Mark ready<span class="sr"> for ticket <span x-text="ticket.id"></span></span>
+              </button>
+              <button type="button" class="plain" x-show="ticket.ready" x-delete="/api/orders/{ticket.id}" hidden>
+                Collected<span class="sr"> ticket <span x-text="ticket.id"></span></span>
+              </button>
+              <div role="alert"><span>Update failed. Try again.</span></div>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to receive orders.</noscript>
+  </main>
+</body>
+</html>

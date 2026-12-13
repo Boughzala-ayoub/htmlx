@@ -11,7 +11,7 @@ function numeric(value: Value | undefined) {
 
 // Compile a bounded arithmetic grammar into closures over resolved references.
 // Inside sum(list, expression) paths are relative to each individual item.
-function compile(source: string, resolve: Resolve) {
+export function compile(source: string, resolve: Resolve) {
   const tokens = source.match(/\{[^{}]*\}|[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|\S/g) ?? []
   if (tokens.length > 128) throw Error('Too many tokens')
   const refs = new Map<string, Ref>()

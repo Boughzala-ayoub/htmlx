@@ -1,0 +1,23 @@
+# HTMLX
+
+> HTMLX 0.11.0 binds HTML attributes to state, forms, lists and HTTP requests. Include the deferred browser script once. The repository includes built files and offline starters.
+
+## Build an app
+
+- [AI guide](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/AI-GUIDE.md): Start here for working syntax, constraints and verification.
+- [Agent skill](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/skills/htmlx/SKILL.md): Workflow for compatible agents.
+- [Offline skill ZIP](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/dist/htmlx-skill.zip): Extract the htmlx folder for the checker, starters and runtime.
+- [Repository](https://github.com/Boughzala-ayoub/htmlx): Clone for the starter generator and offline skill.
+- [Browser script](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/dist/htmlx.min.js): Save locally and load with defer.
+- [MIT notice](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/LICENSE): Keep with the runtime. Promotional media is excluded.
+
+## Examples
+
+- [Inventory](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/starters/inventory.html): Local search, stock alerts and editing.
+- [Shop](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/starters/shop.html): Persistent basket and currency totals.
+- [Live orders](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/starters/live.html): Shared queue with an in-memory Node server.
+
+## Reference
+
+- [Developer guide](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/GUIDE.md): Detailed behavior, API and examples.
+- [Contributor instructions](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/AGENTS.md): Building and testing the framework itself.

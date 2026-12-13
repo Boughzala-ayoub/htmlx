@@ -1,4 +1,5 @@
 import { createServer } from 'node:http'
+import { existsSync, realpathSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { createQueueApi } from './queue.mjs'
@@ -7,6 +8,11 @@ import { memberApi } from './member.mjs'
 import { createOrdersApi } from './orders.mjs'
 
 const types = new Map([
+  ['/starters/inventory.html', 'text/html'],
+  ['/starters/shop.html', 'text/html'],
+  ['/starters/live.html', 'text/html'],
+  ['/starters/studio.css', 'text/css'],
+  ['/starters/focus.js', 'text/javascript'],
   ['/index.html', 'text/html'],
   ['/coffee.html', 'text/html'],
   ['/coffee.css', 'text/css'],
@@ -38,7 +44,9 @@ const types = new Map([
 export function serve(port = 0, api = createQueueApi()) {
   const ordersApi = createOrdersApi()
   const server = createServer(async (request, response) => {
-    const url = new URL(request.url, 'http://127.0.0.1')
+    let url
+    try { url = new URL(request.url, 'http://127.0.0.1') }
+    catch { return response.writeHead(400).end() }
     // Standalone SVG documents trigger a browser favicon request.
     if (url.pathname === '/favicon.ico') return response.writeHead(204).end()
     if (/^\/api\/orders(?:\/|$)/.test(url.pathname)) return ordersApi(request, response, url)
@@ -64,7 +72,7 @@ export function serve(port = 0, api = createQueueApi()) {
   return server.listen(port, '127.0.0.1')
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && existsSync(process.argv[1]) && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const server = serve(Number(process.env.PORT ?? 4173))
   server.once('listening', () => console.log('HTMLX at http://127.0.0.1:' + server.address().port))
 }

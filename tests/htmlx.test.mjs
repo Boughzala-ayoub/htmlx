@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { readFile } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { after, afterEach, before, beforeEach, test } from 'node:test'
 import puppeteer from 'puppeteer-core'
 import { serve } from '../scripts/serve.mjs'
@@ -8,6 +8,7 @@ import { serve } from '../scripts/serve.mjs'
 let server, url, browser, page, errors, warnings
 
 before(async () => {
+  if (process.env.HTMLX_SHOTS) await mkdir('responsive-shots', { recursive: true })
   server = serve()
   await once(server, 'listening')
   url = 'http://127.0.0.1:' + server.address().port

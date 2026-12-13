@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { readFile } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { after, afterEach, before, beforeEach, test } from 'node:test'
 import { setTimeout as pause } from 'node:timers/promises'
 import puppeteer from 'puppeteer-core'
@@ -46,6 +46,7 @@ async function api(req, res, url) {
 }
 
 before(async () => {
+  if (process.env.HTMLX_SHOTS) await mkdir('responsive-shots', { recursive: true })
   server = serve(0, api)
   await once(server, 'listening')
   base = 'http://127.0.0.1:' + server.address().port

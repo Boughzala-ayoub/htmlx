@@ -94,14 +94,14 @@
     </div>
   </template>
 
-  <div class="heading">
-    <h1>Trail planner</h1>
-    <nav aria-label="Trail planner">
-      <a x-link href="/trails">Explore</a>
-      <div x-use="plan-link"></div>
-    </nav>
-  </div>
   <main x-router>
+    <div class="heading">
+      <h1>Trail planner</h1>
+      <nav aria-label="Trail planner">
+        <a x-link href="/trails">Explore</a>
+        <div x-use="plan-link"></div>
+      </nav>
+    </div>
     <template x-route="/trails" x-title="Explore trails · HTMLX">
       <section class="catalog" x-get="/api/trails" x-as="trails" aria-label="Explore trails">
         <p>Choose a trail to see the route and add a day to your trip.</p>
@@ -183,10 +183,11 @@
     <div><span>Shared trip</span><strong x-text="store.trip.name"></strong><span x-show="!store.trip.name">Untitled trip</span></div>
     <div><span>Planned days</span><strong x-text="store.trip.days.length"></strong></div>
   </aside>
-  <details>
-    <summary>How the routes work</summary>
-    <p>Each link changes the URL. Back and Forward switch the active template. The trip lives on the page outside the router, so switching views keeps your edits.</p>
-    <pre><code>&lt;main x-router&gt;
+  <footer>
+    <details>
+      <summary>How the routes work</summary>
+      <p>Each link changes the URL. Back and Forward switch the active template. The trip lives on the page outside the router, so switching views keeps your edits.</p>
+      <pre><code>&lt;main x-router&gt;
   &lt;template
     x-route="/trails/:slug"&gt;
     &lt;h2
@@ -194,8 +195,9 @@
     &lt;/h2&gt;
   &lt;/template&gt;
 &lt;/main&gt;</code></pre>
-  </details>
-  <a href="/cart.html">Try the soda shop cart →</a>
+    </details>
+    <a href="/cart.html">Try the soda shop cart →</a>
+  </footer>
   <noscript>Enable JavaScript to run HTMLX.</noscript>
 </body>
 </html>
