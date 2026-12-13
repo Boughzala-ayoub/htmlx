@@ -1,13 +1,12 @@
 # HTMLX
 
-> HTMLX 0.11.0 binds HTML attributes to state, forms, lists and HTTP requests. Include the deferred browser script once. The repository includes built files and offline starters.
+> HTMLX binds HTML attributes to state, forms, lists and HTTP requests. Include the deferred browser script once. The repository includes built files and offline starters.
 
 ## Build an app
 
-- [Install HTMLX](https://github.com/Boughzala-ayoub/htmlx#install-with-npm): Install htmlx-kit and run the local htmlx command. The registry package named htmlx is unrelated.
+- [Install HTMLX](https://github.com/Boughzala-ayoub/htmlx#install-with-npm) with `npm install htmlx-kit`. Run `npx --no htmlx create inventory my-stock` in the project folder. The registry package named htmlx is unrelated.
 - [MCP setup](https://github.com/Boughzala-ayoub/htmlx#connect-an-mcp-client): Local documentation, starter files, markup validation and optional project creation.
-- [Versioned browser script](https://cdn.jsdelivr.net/gh/Boughzala-ayoub/htmlx@v0.13.0/dist/htmlx.min.js): Use the matching integrity hash from the README.
-
+- [Versioned browser script](https://cdn.jsdelivr.net/gh/Boughzala-ayoub/htmlx@v0.13.0/dist/htmlx.min.js) with the matching integrity hash from the README.
 - [AI guide](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/AI-GUIDE.md): Start here for working syntax, constraints and verification.
 - [Agent skill](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/skills/htmlx/SKILL.md): Workflow for compatible agents.
 - [Offline skill ZIP](https://raw.githubusercontent.com/Boughzala-ayoub/htmlx/main/dist/htmlx-skill.zip): Extract the htmlx folder for the checker, starters and runtime.

@@ -8,15 +8,17 @@ Build interactive pages with HTML attributes and CSS. One small JavaScript file 
 
 ## Install with npm
 
-Use Node.js 22.12 or newer. Run these commands from a project folder to install the [versioned npm package](https://github.com/Boughzala-ayoub/htmlx/releases/tag/v0.13.0), create a stock tracker and check its markup.
+Use Node.js 22.12 or newer. Run these commands from a project folder to install [htmlx-kit](https://www.npmjs.com/package/htmlx-kit), create a stock tracker and check its markup.
 
 ```sh
-npm install https://github.com/Boughzala-ayoub/htmlx/releases/download/v0.13.0/htmlx-kit-0.13.0.tgz
+npm install htmlx-kit
 npx --no htmlx create inventory my-stock
 npx --no htmlx check --page my-stock/index.html
 ```
 
-Open `my-stock/index.html`. The package is called `htmlx-kit` and installs the local `htmlx` command. The package named `htmlx` on npm belongs to a different project. For a browser bundle, use `import "htmlx-kit"` in a browser entry point. For a plain HTML file, [use the CDN](#load-htmlx-from-a-cdn) or copy [the browser script](dist/htmlx.min.js).
+Open `my-stock/index.html`. The package installs the local `htmlx` command. The package named `htmlx` on npm belongs to a different project.
+
+For a browser bundle, add `import "htmlx-kit"` to your browser entry point. For a plain HTML file, [use the CDN](#load-htmlx-from-a-cdn) or copy [the browser script](dist/htmlx.min.js). You can also download the [0.13.0 npm archive](https://github.com/Boughzala-ayoub/htmlx/releases/download/v0.13.0/htmlx-kit-0.13.0.tgz) from GitHub.
 
 ## Build with AI
 

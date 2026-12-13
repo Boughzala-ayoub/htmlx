@@ -107,11 +107,17 @@ test('MCP writes only fresh projects under an explicitly selected workspace', as
   assert.deepEqual(JSON.parse(cli(0, 'check', '--json', '--page', join(directory, 'index.html')).stdout), [])
 })
 
-test('the pinned CDN snippet matches the shipped browser runtime', async () => {
+test('the README and agent index point to the published package and pinned browser runtime', async () => {
   const bytes = await readFile('dist/htmlx.min.js')
   const digest = createHash('sha384').update(bytes).digest('base64')
   const readme = await readFile('README.md', 'utf8')
-  assert.ok(readme.includes('https://cdn.jsdelivr.net/gh/Boughzala-ayoub/htmlx@v' + packageInfo.version + '/dist/htmlx.min.js'))
+  const index = await readFile('llms.txt', 'utf8')
+  const cdn = 'https://cdn.jsdelivr.net/gh/Boughzala-ayoub/htmlx@v' + packageInfo.version + '/dist/htmlx.min.js'
+  for (const doc of [readme, index]) {
+    assert.ok(doc.includes(cdn))
+    assert.ok(doc.includes('npm install ' + packageInfo.name))
+    for (const [, version] of doc.matchAll(/\bHTMLX v?(\d+\.\d+\.\d+)\b/g)) assert.equal(version, packageInfo.version)
+  }
   assert.ok(readme.includes('integrity="sha384-' + digest + '"'))
   assert.ok(readme.includes('/releases/download/v' + packageInfo.version + '/' + packageInfo.name + '-' + packageInfo.version + '.tgz'))
 })
